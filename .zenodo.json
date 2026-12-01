@@ -1,0 +1,31 @@
+{
+  "creators": [
+    {
+      "name": "Hughes, Tyler B.",
+      "orcid": "0000-0001-6221-9014"
+    }
+  ],
+  "title": "Diameter of the two-color necklace swap graph",
+  "description": "For positive integers s and t, let G(s, t) be the adjacent-swap graph on oriented two-color necklaces with s black and t white beads (binary words up to cyclic rotation only). This Lean 4 + Mathlib formalization proves that G(s, t) is connected with exact diameter D(s, t) = min(floor(t * floor(s^2 / 4) / s), floor(s * floor(t^2 / 4) / t)), that the two-run necklace B^s W^t always attains the diameter, and that for positive even s and t the ordered diametral pairs are exactly those pairing B^s W^t with a necklace admitting a repeated-half representative ww. Zero sorry, zero native_decide, standard axioms only. Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/diameter-of-the-two-color-necklace-swap-graph",
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "apache-2.0",
+  "language": "eng",
+  "keywords": [
+    "Lean 4",
+    "formalized mathematics",
+    "theorem proving",
+    "graph diameter",
+    "necklaces",
+    "swap distance",
+    "combinatorics"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://mathdiscoveries.org/results/diameter-of-the-two-color-necklace-swap-graph",
+      "relation": "isSupplementTo",
+      "resource_type": "other"
+    }
+  ],
+  "notes": "Unrefereed. Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+}

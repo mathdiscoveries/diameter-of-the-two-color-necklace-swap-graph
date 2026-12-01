@@ -1,0 +1,830 @@
+{
+  "status": "PASS",
+  "mode": "full_kernel_build",
+  "pure_init_fast_path": false,
+  "verify_file": "DiameterOfTheTwoColorNecklaceSwapGraph/Verify.lean",
+  "declarations_verified": 15,
+  "axioms_stdout_sha256": "932d5a11d2928a828b7f9cc14142073bc555ee7b68e39e76d60e44331625648a",
+  "kernel_bound": true,
+  "spec_footguns": [
+    {
+      "file": "Challenge.lean",
+      "line": 50,
+      "kind": "division_operator",
+      "declaration": "DiameterOfTheTwoColorNecklaceSwapGraph.necklace_swap_diameter",
+      "snippet": "((min (t * (s ^ 2 / 4) / s) (s * (t ^ 2 / 4) / t) : ℕ) : ℕ∞)",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    }
+  ],
+  "fidelity": {
+    "ok": true,
+    "file": "fidelity.json",
+    "schema_version": 2,
+    "strict": true,
+    "kernel_bound": true,
+    "total_claims": 3,
+    "exact_lean_claims": 3,
+    "lean_coverage_pct": 100.0,
+    "counts_by_fidelity": {
+      "exact": 3,
+      "weaker": 0,
+      "different": 0,
+      "unformalized": 0
+    },
+    "g11_summary": "3 of 3 claims exact in Lean",
+    "auditors_count": 1,
+    "errors": []
+  },
+  "fidelity_evidence_sha256": "4ae5462906f58e198a76383e06004371ccc983034044f160d23e46e67acd41fb",
+  "kernel_audit": {
+    "ok": true,
+    "theorem_types": {
+      "DiameterOfTheTwoColorNecklaceSwapGraph.necklace_swap_diameter_nonvacuous": "Exists fun s => Exists fun t => Exists fun x => Exists fun x => True",
+      "DiameterOfTheTwoColorNecklaceSwapGraph.two_run_attains_diameter_nonvacuous": "Exists fun s => Exists fun t => Exists fun x => Exists fun x => True",
+      "DiameterOfTheTwoColorNecklaceSwapGraph.necklace_swap_diameter": "∀ (s t : Nat),   instLTNat.lt 0 s →     instLTNat.lt 0 t →       Eq (DiameterOfTheTwoColorNecklaceSwapGraph.necklaceSwapGraph s t).ediam         (instMinNat.min (instHDiv.hDiv (instHMul.hMul t (instHDiv.hDiv (instHPow.hPow s 2) 4)) s)             (instHDiv.hDiv (instHMul.hMul s (instHDiv.hDiv (instHPow.hPow t 2) 4)) t)).cast",
+      "DiameterOfTheTwoColorNecklaceSwapGraph.two_run_attains_diameter": "∀ (s t : Nat),   instLTNat.lt 0 s →     instLTNat.lt 0 t →       Exists fun x =>         Exists fun y =>           And (Eq x.val (DiameterOfTheTwoColorNecklaceSwapGraph.twoRunCycle s t))             (Eq ((DiameterOfTheTwoColorNecklaceSwapGraph.necklaceSwapGraph s t).edist x y)               (DiameterOfTheTwoColorNecklaceSwapGraph.necklaceSwapGraph s t).ediam)",
+      "DiameterOfTheTwoColorNecklaceSwapGraph.even_diametral_pairs": "∀ (s t : Nat),   instLTNat.lt 0 s →     instLTNat.lt 0 t →       Even s →         Even t →           ∀ (x y : DiameterOfTheTwoColorNecklaceSwapGraph.FixedContentNecklace s t),             Iff               (Eq ((DiameterOfTheTwoColorNecklaceSwapGraph.necklaceSwapGraph s t).edist x y)                 (DiameterOfTheTwoColorNecklaceSwapGraph.necklaceSwapGraph s t).ediam)               (Or                 (And (Eq x.val (DiameterOfTheTwoColorNecklaceSwapGraph.twoRunCycle s t))                   (DiameterOfTheTwoColorNecklaceSwapGraph.hasRepeatedHalf y.val))                 (And (Eq y.val (DiameterOfTheTwoColorNecklaceSwapGraph.twoRunCycle s t))                   (DiameterOfTheTwoColorNecklaceSwapGraph.hasRepeatedHalf x.val)))",
+      "DiameterOfTheTwoColorNecklaceSwapGraph.even_diametral_pairs_nonvacuous": "Exists fun s =>   Exists fun t => Exists fun x => Exists fun x => Exists fun x => Exists fun x => Exists fun x => Exists fun x => True",
+      "DiameterOfTheTwoColorNecklaceSwapGraph.two_run_has_prescribed_content": "Exists fun x =>   And (Eq x.val (DiameterOfTheTwoColorNecklaceSwapGraph.twoRunCycle 2 3))     (Eq x.val       (Cycle.ofList         (List.cons Bool.true           (List.cons Bool.true (List.cons Bool.false (List.cons Bool.false (List.cons Bool.false List.nil)))))))",
+      "DiameterOfTheTwoColorNecklaceSwapGraph.wrong_content_excluded": "Not   (Exists fun x =>     Eq x.val       (Cycle.ofList         (List.cons Bool.false           (List.cons Bool.false (List.cons Bool.true (List.cons Bool.true (List.cons Bool.true List.nil)))))))",
+      "DiameterOfTheTwoColorNecklaceSwapGraph.two_run_differs_from_alternating": "Ne (DiameterOfTheTwoColorNecklaceSwapGraph.twoRunCycle 2 2)   (Cycle.ofList (List.cons Bool.true (List.cons Bool.false (List.cons Bool.true (List.cons Bool.false List.nil)))))",
+      "DiameterOfTheTwoColorNecklaceSwapGraph.alternating_has_repeated_half": "DiameterOfTheTwoColorNecklaceSwapGraph.hasRepeatedHalf   (Cycle.ofList (List.cons Bool.true (List.cons Bool.false (List.cons Bool.true (List.cons Bool.false List.nil)))))",
+      "DiameterOfTheTwoColorNecklaceSwapGraph.two_run_lacks_repeated_half": "Not (DiameterOfTheTwoColorNecklaceSwapGraph.hasRepeatedHalf (DiameterOfTheTwoColorNecklaceSwapGraph.twoRunCycle 2 2))",
+      "DiameterOfTheTwoColorNecklaceSwapGraph.reflection_can_change_a_necklace": "Ne   ⟨Cycle.ofList       (List.cons Bool.false         (List.cons Bool.false           (List.cons Bool.true (List.cons Bool.false (List.cons Bool.true (List.cons Bool.true List.nil)))))),     DiameterOfTheTwoColorNecklaceSwapGraph.reflection_can_change_a_necklace._proof_1⟩   ⟨Cycle.ofList       (List.cons Bool.true         (List.cons Bool.true           (List.cons Bool.false (List.cons Bool.true (List.cons Bool.false (List.cons Bool.false List.nil)))))),     DiameterOfTheTwoColorNecklaceSwapGraph.reflection_can_change_a_necklace._proof_2⟩",
+      "DiameterOfTheTwoColorNecklaceSwapGraph.swap_between_distinct_necklaces": "(DiameterOfTheTwoColorNecklaceSwapGraph.necklaceSwapGraph 2 2).Adj   ⟨Cycle.ofList (List.cons Bool.true (List.cons Bool.true (List.cons Bool.false (List.cons Bool.false List.nil)))),     DiameterOfTheTwoColorNecklaceSwapGraph.swap_between_distinct_necklaces._proof_1⟩   ⟨Cycle.ofList (List.cons Bool.false (List.cons Bool.true (List.cons Bool.false (List.cons Bool.true List.nil)))),     DiameterOfTheTwoColorNecklaceSwapGraph.swap_between_distinct_necklaces._proof_2⟩",
+      "DiameterOfTheTwoColorNecklaceSwapGraph.swap_has_no_self_edge": "∀ (s t : Nat) (x : DiameterOfTheTwoColorNecklaceSwapGraph.FixedContentNecklace s t),   Not ((DiameterOfTheTwoColorNecklaceSwapGraph.necklaceSwapGraph s t).Adj x x)",
+      "DiameterOfTheTwoColorNecklaceSwapGraph.block_cannot_alternate_in_one_swap": "Not   ((DiameterOfTheTwoColorNecklaceSwapGraph.necklaceSwapGraph 3 3).Adj     ⟨DiameterOfTheTwoColorNecklaceSwapGraph.twoRunCycle 3 3,       DiameterOfTheTwoColorNecklaceSwapGraph.block_cannot_alternate_in_one_swap._proof_1⟩     ⟨Cycle.ofList         (List.cons Bool.true           (List.cons Bool.false             (List.cons Bool.true (List.cons Bool.false (List.cons Bool.true (List.cons Bool.false List.nil)))))),       DiameterOfTheTwoColorNecklaceSwapGraph.block_cannot_alternate_in_one_swap._proof_2⟩)"
+    },
+    "trusted_definition_surface": [
+      "DiameterOfTheTwoColorNecklaceSwapGraph.FixedContentNecklace (DiameterOfTheTwoColorNecklaceSwapGraph.Definitions)",
+      "DiameterOfTheTwoColorNecklaceSwapGraph.block_cannot_alternate_in_one_swap._proof_1 (DiameterOfTheTwoColorNecklaceSwapGraph.Sanity)",
+      "DiameterOfTheTwoColorNecklaceSwapGraph.block_cannot_alternate_in_one_swap._proof_2 (DiameterOfTheTwoColorNecklaceSwapGraph.Sanity)",
+      "DiameterOfTheTwoColorNecklaceSwapGraph.hasRepeatedHalf (DiameterOfTheTwoColorNecklaceSwapGraph.Definitions)",
+      "DiameterOfTheTwoColorNecklaceSwapGraph.necklaceSwapGraph (DiameterOfTheTwoColorNecklaceSwapGraph.Definitions)",
+      "DiameterOfTheTwoColorNecklaceSwapGraph.reflection_can_change_a_necklace._proof_1 (DiameterOfTheTwoColorNecklaceSwapGraph.Sanity)",
+      "DiameterOfTheTwoColorNecklaceSwapGraph.reflection_can_change_a_necklace._proof_2 (DiameterOfTheTwoColorNecklaceSwapGraph.Sanity)",
+      "DiameterOfTheTwoColorNecklaceSwapGraph.swap_between_distinct_necklaces._proof_1 (DiameterOfTheTwoColorNecklaceSwapGraph.Sanity)",
+      "DiameterOfTheTwoColorNecklaceSwapGraph.swap_between_distinct_necklaces._proof_2 (DiameterOfTheTwoColorNecklaceSwapGraph.Sanity)",
+      "DiameterOfTheTwoColorNecklaceSwapGraph.twoRunCycle (DiameterOfTheTwoColorNecklaceSwapGraph.Definitions)"
+    ],
+    "custom_definition_count": 10,
+    "spec_comparator_checked": 7,
+    "spec_mismatches": [],
+    "stderr_tail": ""
+  },
+  "kernel_fidelity": {
+    "ok": true,
+    "errors": [],
+    "spec_module": "Challenge",
+    "statements": {
+      "DiameterOfTheTwoColorNecklaceSwapGraph.necklace_swap_diameter": "∀ (s t : ℕ), 0 < s → 0 < t → (DiameterOfTheTwoColorNecklaceSwapGraph.necklaceSwapGraph s t).ediam = ↑(min (t * (s ^ 2 / 4) / s) (s * (t ^ 2 / 4) / t))",
+      "DiameterOfTheTwoColorNecklaceSwapGraph.two_run_attains_diameter": "∀ (s t : ℕ), 0 < s → 0 < t → ∃ (x : DiameterOfTheTwoColorNecklaceSwapGraph.FixedContentNecklace s t) (y : DiameterOfTheTwoColorNecklaceSwapGraph.FixedContentNecklace s t), ↑x = DiameterOfTheTwoColorNecklaceSwapGraph.twoRunCycle s t ∧ (DiameterOfTheTwoColorNecklaceSwapGraph.necklaceSwapGraph s t).edist x y = (DiameterOfTheTwoColorNecklaceSwapGraph.necklaceSwapGraph s t).ediam",
+      "DiameterOfTheTwoColorNecklaceSwapGraph.even_diametral_pairs": "∀ (s t : ℕ), 0 < s → 0 < t → Even s → Even t → ∀ (x y : DiameterOfTheTwoColorNecklaceSwapGraph.FixedContentNecklace s t), (DiameterOfTheTwoColorNecklaceSwapGraph.necklaceSwapGraph s t).edist x y = (DiameterOfTheTwoColorNecklaceSwapGraph.necklaceSwapGraph s t).ediam ↔ ↑x = DiameterOfTheTwoColorNecklaceSwapGraph.twoRunCycle s t ∧ DiameterOfTheTwoColorNecklaceSwapGraph.hasRepeatedHalf ↑y ∨ ↑y = DiameterOfTheTwoColorNecklaceSwapGraph.twoRunCycle s t ∧ DiameterOfTheTwoColorNecklaceSwapGraph.hasRepeatedHalf ↑x"
+    },
+    "statement_sha256": {
+      "DiameterOfTheTwoColorNecklaceSwapGraph.necklace_swap_diameter": "842762ac4cddd14590a8c8038e08eb067e79d04cda585b53d56997f5c309b20e",
+      "DiameterOfTheTwoColorNecklaceSwapGraph.two_run_attains_diameter": "4459fed392a72f1b82c97f26e83fb63b556c12109db0b3699607b2648c12a8e8",
+      "DiameterOfTheTwoColorNecklaceSwapGraph.even_diametral_pairs": "84b7eeb4360cd6d36332506cfccb1c2554dd588d60456d8f8a0c415b33f77638"
+    },
+    "binders": {
+      "DiameterOfTheTwoColorNecklaceSwapGraph.necklace_swap_diameter": 4,
+      "DiameterOfTheTwoColorNecklaceSwapGraph.two_run_attains_diameter": 4,
+      "DiameterOfTheTwoColorNecklaceSwapGraph.even_diametral_pairs": 8
+    },
+    "nonvacuity": {
+      "DiameterOfTheTwoColorNecklaceSwapGraph.necklace_swap_diameter": "∃ (s : ℕ) (t : ℕ) (_ : 0 < s) (_ : 0 < t), True",
+      "DiameterOfTheTwoColorNecklaceSwapGraph.two_run_attains_diameter": "∃ (s : ℕ) (t : ℕ) (_ : 0 < s) (_ : 0 < t), True",
+      "DiameterOfTheTwoColorNecklaceSwapGraph.even_diametral_pairs": "∃ (s : ℕ) (t : ℕ) (_ : 0 < s) (_ : 0 < t) (_ : Even s) (_ : Even t) (x : DiameterOfTheTwoColorNecklaceSwapGraph.FixedContentNecklace s t) (y : DiameterOfTheTwoColorNecklaceSwapGraph.FixedContentNecklace s t), True"
+    },
+    "witnesses": {
+      "DiameterOfTheTwoColorNecklaceSwapGraph.even_diametral_pairs": [
+        "DiameterOfTheTwoColorNecklaceSwapGraph.even_diametral_pairs_nonvacuous"
+      ],
+      "DiameterOfTheTwoColorNecklaceSwapGraph.necklace_swap_diameter": [
+        "DiameterOfTheTwoColorNecklaceSwapGraph.necklace_swap_diameter_nonvacuous",
+        "DiameterOfTheTwoColorNecklaceSwapGraph.two_run_attains_diameter_nonvacuous"
+      ],
+      "DiameterOfTheTwoColorNecklaceSwapGraph.two_run_attains_diameter": [
+        "DiameterOfTheTwoColorNecklaceSwapGraph.necklace_swap_diameter_nonvacuous",
+        "DiameterOfTheTwoColorNecklaceSwapGraph.two_run_attains_diameter_nonvacuous"
+      ]
+    },
+    "surface": [
+      "DiameterOfTheTwoColorNecklaceSwapGraph.necklaceSwapGraph",
+      "DiameterOfTheTwoColorNecklaceSwapGraph.FixedContentNecklace",
+      "DiameterOfTheTwoColorNecklaceSwapGraph.twoRunCycle",
+      "DiameterOfTheTwoColorNecklaceSwapGraph.hasRepeatedHalf"
+    ],
+    "footguns": [
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "division_operator",
+        "declaration": "DiameterOfTheTwoColorNecklaceSwapGraph.necklace_swap_diameter",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Nat"
+        ],
+        "source": "kernel"
+      }
+    ],
+    "orphan_instances": [],
+    "sanity_theorems": [
+      {
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "DiameterOfTheTwoColorNecklaceSwapGraph.FixedContentNecklace",
+          "DiameterOfTheTwoColorNecklaceSwapGraph.necklaceSwapGraph",
+          "DiameterOfTheTwoColorNecklaceSwapGraph.twoRunCycle",
+          "DiameterOfTheTwoColorNecklaceSwapGraph.block_cannot_alternate_in_one_swap._proof_1",
+          "DiameterOfTheTwoColorNecklaceSwapGraph.block_cannot_alternate_in_one_swap._proof_2"
+        ],
+        "name": "DiameterOfTheTwoColorNecklaceSwapGraph.block_cannot_alternate_in_one_swap",
+        "statement": "¬(DiameterOfTheTwoColorNecklaceSwapGraph.necklaceSwapGraph 3 3).Adj ⟨DiameterOfTheTwoColorNecklaceSwapGraph.twoRunCycle 3 3, DiameterOfTheTwoColorNecklaceSwapGraph.block_cannot_alternate_in_one_swap._proof_1⟩ ⟨↑[true, false, true, false, true, false], DiameterOfTheTwoColorNecklaceSwapGraph.block_cannot_alternate_in_one_swap._proof_2⟩"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "DiameterOfTheTwoColorNecklaceSwapGraph.FixedContentNecklace"
+        ],
+        "name": "DiameterOfTheTwoColorNecklaceSwapGraph.wrong_content_excluded",
+        "statement": "¬∃ (x : DiameterOfTheTwoColorNecklaceSwapGraph.FixedContentNecklace 2 3), ↑x = ↑[false, false, true, true, true]"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "DiameterOfTheTwoColorNecklaceSwapGraph.hasRepeatedHalf",
+          "DiameterOfTheTwoColorNecklaceSwapGraph.twoRunCycle"
+        ],
+        "name": "DiameterOfTheTwoColorNecklaceSwapGraph.two_run_lacks_repeated_half",
+        "statement": "¬DiameterOfTheTwoColorNecklaceSwapGraph.hasRepeatedHalf (DiameterOfTheTwoColorNecklaceSwapGraph.twoRunCycle 2 2)"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "DiameterOfTheTwoColorNecklaceSwapGraph.twoRunCycle"
+        ],
+        "name": "DiameterOfTheTwoColorNecklaceSwapGraph.two_run_differs_from_alternating",
+        "statement": "DiameterOfTheTwoColorNecklaceSwapGraph.twoRunCycle 2 2 ≠ ↑[true, false, true, false]"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "DiameterOfTheTwoColorNecklaceSwapGraph.two_run_attains_diameter_nonvacuous",
+        "statement": "∃ (s : ℕ) (t : ℕ) (_ : 0 < s) (_ : 0 < t), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "DiameterOfTheTwoColorNecklaceSwapGraph.FixedContentNecklace"
+        ],
+        "name": "DiameterOfTheTwoColorNecklaceSwapGraph.even_diametral_pairs_nonvacuous",
+        "statement": "∃ (s : ℕ) (t : ℕ) (_ : 0 < s) (_ : 0 < t) (_ : Even s) (_ : Even t) (x : DiameterOfTheTwoColorNecklaceSwapGraph.FixedContentNecklace s t) (x : DiameterOfTheTwoColorNecklaceSwapGraph.FixedContentNecklace s t), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "DiameterOfTheTwoColorNecklaceSwapGraph.reflection_can_change_a_necklace._proof_1",
+          "DiameterOfTheTwoColorNecklaceSwapGraph.reflection_can_change_a_necklace._proof_2"
+        ],
+        "name": "DiameterOfTheTwoColorNecklaceSwapGraph.reflection_can_change_a_necklace",
+        "statement": "⟨↑[false, false, true, false, true, true], DiameterOfTheTwoColorNecklaceSwapGraph.reflection_can_change_a_necklace._proof_1⟩ ≠ ⟨↑[true, true, false, true, false, false], DiameterOfTheTwoColorNecklaceSwapGraph.reflection_can_change_a_necklace._proof_2⟩"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "DiameterOfTheTwoColorNecklaceSwapGraph.necklace_swap_diameter_nonvacuous",
+        "statement": "∃ (s : ℕ) (t : ℕ) (_ : 0 < s) (_ : 0 < t), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "DiameterOfTheTwoColorNecklaceSwapGraph.hasRepeatedHalf"
+        ],
+        "name": "DiameterOfTheTwoColorNecklaceSwapGraph.alternating_has_repeated_half",
+        "statement": "DiameterOfTheTwoColorNecklaceSwapGraph.hasRepeatedHalf ↑[true, false, true, false]"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "DiameterOfTheTwoColorNecklaceSwapGraph.FixedContentNecklace",
+          "DiameterOfTheTwoColorNecklaceSwapGraph.twoRunCycle"
+        ],
+        "name": "DiameterOfTheTwoColorNecklaceSwapGraph.two_run_has_prescribed_content",
+        "statement": "∃ (x : DiameterOfTheTwoColorNecklaceSwapGraph.FixedContentNecklace 2 3), ↑x = DiameterOfTheTwoColorNecklaceSwapGraph.twoRunCycle 2 3 ∧ ↑x = ↑[true, true, false, false, false]"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "DiameterOfTheTwoColorNecklaceSwapGraph.FixedContentNecklace",
+          "DiameterOfTheTwoColorNecklaceSwapGraph.necklaceSwapGraph",
+          "DiameterOfTheTwoColorNecklaceSwapGraph.swap_between_distinct_necklaces._proof_1",
+          "DiameterOfTheTwoColorNecklaceSwapGraph.swap_between_distinct_necklaces._proof_2"
+        ],
+        "name": "DiameterOfTheTwoColorNecklaceSwapGraph.swap_between_distinct_necklaces",
+        "statement": "(DiameterOfTheTwoColorNecklaceSwapGraph.necklaceSwapGraph 2 2).Adj ⟨↑[true, true, false, false], DiameterOfTheTwoColorNecklaceSwapGraph.swap_between_distinct_necklaces._proof_1⟩ ⟨↑[false, true, false, true], DiameterOfTheTwoColorNecklaceSwapGraph.swap_between_distinct_necklaces._proof_2⟩"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "DiameterOfTheTwoColorNecklaceSwapGraph.FixedContentNecklace",
+          "DiameterOfTheTwoColorNecklaceSwapGraph.necklaceSwapGraph"
+        ],
+        "name": "DiameterOfTheTwoColorNecklaceSwapGraph.swap_has_no_self_edge",
+        "statement": "∀ (s t : ℕ) (x : DiameterOfTheTwoColorNecklaceSwapGraph.FixedContentNecklace s t), ¬(DiameterOfTheTwoColorNecklaceSwapGraph.necklaceSwapGraph s t).Adj x x"
+      }
+    ],
+    "bridges": [],
+    "packet_sha256": "752de4b364b922061386bd1ed1e5e0cd64b01e5625ea664b56d92e18669fd0df"
+  },
+  "target": "DiameterOfTheTwoColorNecklaceSwapGraph",
+  "spec_file": "Challenge.lean",
+  "blind_spec_file": null,
+  "sanity_file": "DiameterOfTheTwoColorNecklaceSwapGraph/Sanity.lean",
+  "source_doc": "/work/build/diameter-of-the-two-color-necklace-swap-graph/lean/sources/report.md",
+  "source_files": 19,
+  "sources_sha256": "480a53f0362e4c81e7b8087661d24f310febe9c64bc65ffcdaf3401de3e22157",
+  "per_file_sha256": {
+    "DiameterOfTheTwoColorNecklaceSwapGraph.lean": "60ea227ce1831ce6cd1584b87b1d91cac92f3d9e7e406b2366e9f7ead91a4257",
+    "DiameterOfTheTwoColorNecklaceSwapGraph/Average.lean": "2c92b0b9979866fd8b56f0caec41481ac19d83a50cb68a36b0d80d9fafa33576",
+    "DiameterOfTheTwoColorNecklaceSwapGraph/Basic.lean": "acd10c4156be0b30ce130f432dc3ea35ba5ba6aed2811264778118a80b2d9ff3",
+    "DiameterOfTheTwoColorNecklaceSwapGraph/ColorSwap.lean": "bd971e4e165aa43a10def09cdea14895cc86198eab2924b4c9e0fcecd5c9bc87",
+    "DiameterOfTheTwoColorNecklaceSwapGraph/ConcreteTransport.lean": "33f40207c911e3e72c1ae23b700d5dbef53aac288f7daca0e86e65b3bdd01d13",
+    "DiameterOfTheTwoColorNecklaceSwapGraph/Counts.lean": "8b7ac13d1cdea6ccd3443eef90ceb1a703e7dd437a8dc73b35b9c1948ef516d8",
+    "DiameterOfTheTwoColorNecklaceSwapGraph/CycleCost.lean": "5eedae62a475dc9c34911c91e05b0de8ef6eae2e14a1a4fc6dae4f66c1e705db",
+    "DiameterOfTheTwoColorNecklaceSwapGraph/Definitions.lean": "d6ec51a636c24a79033c734ad851d8b64e3aae7ae30bf54c3237b13e13f8ae42",
+    "DiameterOfTheTwoColorNecklaceSwapGraph/EvenEndpoints.lean": "b49285f6c3744be5bac07ba7ef94398dd610b0c4edbcc388b47c1e0527b8fe8b",
+    "DiameterOfTheTwoColorNecklaceSwapGraph/GapMove.lean": "babc679be550215d04741b5dd233dc1b54027b7759e1f55a9a1daf6f9e97c596",
+    "DiameterOfTheTwoColorNecklaceSwapGraph/GapWords.lean": "76c1045c2765efaba669832fb36ab9185368edd6ea3fd59def7c006fcbb4e15f",
+    "DiameterOfTheTwoColorNecklaceSwapGraph/OddWitness.lean": "c1887fb346ae6cd098942f9fca8c7ece817320b9002e1648d707f3b303fc2574",
+    "DiameterOfTheTwoColorNecklaceSwapGraph/OneBead.lean": "8d3b4bb50991fb5a25685c17feb9e8c1933525fb7772a24d81b82c031a290ac5",
+    "DiameterOfTheTwoColorNecklaceSwapGraph/Potential.lean": "e5f04b968295cdde3d00877aba9ab3b754fb809e45b74f641827757d8dbe1bd9",
+    "DiameterOfTheTwoColorNecklaceSwapGraph/Rigidity.lean": "c7ae70eab631e8e1ab5b8816de0d0c320b5c1dbcbb77238c05f9ca052a2570e1",
+    "DiameterOfTheTwoColorNecklaceSwapGraph/Sanity.lean": "2030fab9281950306b5bda0f7318913d77aea21a98a54c7fa2733d013633e8af",
+    "DiameterOfTheTwoColorNecklaceSwapGraph/Transport.lean": "b851b6ef929455a8a7627405dd7e91fb59ff4b2b5b5975de57e7f72f516c5205",
+    "DiameterOfTheTwoColorNecklaceSwapGraph/Verify.lean": "63b3756783d255a517d1c03ce5960cf03f7fc0b4d026b886a8939bfcb4deaab3",
+    "DiameterOfTheTwoColorNecklaceSwapGraph/WordExtremes.lean": "78ea06193d9271ec7638a0a9a23988179e37503156e70c6dbc28772f4e102a54"
+  },
+  "per_file_code_signatures": {
+    "DiameterOfTheTwoColorNecklaceSwapGraph.lean": {
+      "code_sha256": "7cab0ed8fd0e9edcaed2af94f195bdffa3d01c2af322469e968131d7715ed6fe",
+      "code_lines": 3,
+      "doc_slots": [],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "DiameterOfTheTwoColorNecklaceSwapGraph/Average.lean": {
+      "code_sha256": "bef1dbe114031ab8893981187893b7cad06ffc79853db7d42e27fe0b8258c5f3",
+      "code_lines": 80,
+      "doc_slots": [
+        [
+          4,
+          false,
+          "mod_doc"
+        ],
+        [
+          8,
+          false,
+          "decl_doc"
+        ],
+        [
+          19,
+          false,
+          "decl_doc"
+        ],
+        [
+          31,
+          false,
+          "decl_doc"
+        ],
+        [
+          40,
+          false,
+          "decl_doc"
+        ],
+        [
+          52,
+          false,
+          "decl_doc"
+        ],
+        [
+          65,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "DiameterOfTheTwoColorNecklaceSwapGraph/Basic.lean": {
+      "code_sha256": "9043c752d36e917f1edc1539e6dedf137b1bbab19d01bdbcbb4a52a9d908441b",
+      "code_lines": 87,
+      "doc_slots": [
+        [
+          4,
+          false,
+          "mod_doc"
+        ],
+        [
+          63,
+          false,
+          "decl_doc"
+        ],
+        [
+          69,
+          false,
+          "decl_doc"
+        ],
+        [
+          76,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "DiameterOfTheTwoColorNecklaceSwapGraph/ColorSwap.lean": {
+      "code_sha256": "170a00475d4b6ee68137bcf5b724e15d07ec31d4adbd96fcc385e0229d56f4fa",
+      "code_lines": 81,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          18,
+          false,
+          "decl_doc"
+        ],
+        [
+          40,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "DiameterOfTheTwoColorNecklaceSwapGraph/ConcreteTransport.lean": {
+      "code_sha256": "a482620a884fe8ae4113d7d7c6f70f41334c2b65a0e809e019cd2b6fa2efa920",
+      "code_lines": 80,
+      "doc_slots": [
+        [
+          4,
+          false,
+          "mod_doc"
+        ],
+        [
+          7,
+          false,
+          "decl_doc"
+        ],
+        [
+          15,
+          false,
+          "decl_doc"
+        ],
+        [
+          46,
+          false,
+          "decl_doc"
+        ],
+        [
+          62,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "DiameterOfTheTwoColorNecklaceSwapGraph/Counts.lean": {
+      "code_sha256": "3265d628fc3ff2c2e1c6eaeb0a47f520d0cd9185da118c00248d7b07994fc022",
+      "code_lines": 71,
+      "doc_slots": [],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "DiameterOfTheTwoColorNecklaceSwapGraph/CycleCost.lean": {
+      "code_sha256": "e649644d423226ac02b555d81aafab59f484b4054b7db5ced7a6f20aa2698f0c",
+      "code_lines": 87,
+      "doc_slots": [
+        [
+          5,
+          false,
+          "mod_doc"
+        ],
+        [
+          26,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "DiameterOfTheTwoColorNecklaceSwapGraph/Definitions.lean": {
+      "code_sha256": "0601de210b7549150446f3036615974a102bb8eb67545a25f3c277c9ebd5ceb8",
+      "code_lines": 17,
+      "doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ],
+        [
+          6,
+          false,
+          "decl_doc"
+        ],
+        [
+          8,
+          false,
+          "decl_doc"
+        ],
+        [
+          12,
+          false,
+          "decl_doc"
+        ],
+        [
+          14,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "DiameterOfTheTwoColorNecklaceSwapGraph/EvenEndpoints.lean": {
+      "code_sha256": "f2b1393c0634dad76b2e1b3bd8afee78d9745af2f607cb869d9fb9d488f0ee0f",
+      "code_lines": 92,
+      "doc_slots": [
+        [
+          6,
+          false,
+          "mod_doc"
+        ],
+        [
+          60,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "DiameterOfTheTwoColorNecklaceSwapGraph/GapMove.lean": {
+      "code_sha256": "8504bcbc0bdd00288c55bc24a5aaac8e635c1aa671b69873c6dead96f073336a",
+      "code_lines": 177,
+      "doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ],
+        [
+          5,
+          false,
+          "decl_doc"
+        ],
+        [
+          57,
+          false,
+          "decl_doc"
+        ],
+        [
+          65,
+          false,
+          "decl_doc"
+        ],
+        [
+          158,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "DiameterOfTheTwoColorNecklaceSwapGraph/GapWords.lean": {
+      "code_sha256": "27da2a41c2f86831031e74de7cd432cbbd460d5cf320324c3ef9919b05a2acf2",
+      "code_lines": 153,
+      "doc_slots": [
+        [
+          5,
+          false,
+          "mod_doc"
+        ],
+        [
+          22,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "DiameterOfTheTwoColorNecklaceSwapGraph/OddWitness.lean": {
+      "code_sha256": "d3575c4961eb8edb0f0b2d16fbfbdcf980c027885ec4e72fdff2908efac97167",
+      "code_lines": 95,
+      "doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ],
+        [
+          5,
+          false,
+          "decl_doc"
+        ],
+        [
+          24,
+          false,
+          "decl_doc"
+        ],
+        [
+          66,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "DiameterOfTheTwoColorNecklaceSwapGraph/OneBead.lean": {
+      "code_sha256": "b0fec0fd826553e7396d538e606714947df26447930f1f9949f0d3fdd434acd6",
+      "code_lines": 68,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "DiameterOfTheTwoColorNecklaceSwapGraph/Potential.lean": {
+      "code_sha256": "b171c177ff5776dd7d38b73d3bc020fbc015d71afa97257a2efc5b31752a80c8",
+      "code_lines": 93,
+      "doc_slots": [
+        [
+          4,
+          false,
+          "mod_doc"
+        ],
+        [
+          34,
+          false,
+          "decl_doc"
+        ],
+        [
+          56,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "DiameterOfTheTwoColorNecklaceSwapGraph/Rigidity.lean": {
+      "code_sha256": "6b3b98b82d9a1d003b1c8a93f2bb5483ace7892cbaa7f81d745ad56415062ba4",
+      "code_lines": 87,
+      "doc_slots": [
+        [
+          7,
+          false,
+          "mod_doc"
+        ],
+        [
+          57,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "DiameterOfTheTwoColorNecklaceSwapGraph/Sanity.lean": {
+      "code_sha256": "9849e0f998e2577299a4d404b0d0a38c28cdf78d3dc3432f10bcf7f2c0e5b44a",
+      "code_lines": 69,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "DiameterOfTheTwoColorNecklaceSwapGraph/Transport.lean": {
+      "code_sha256": "c79aa3783868ebe6760bfc8cdf761e808c350d43e1eb988647b5bb84435135ee",
+      "code_lines": 140,
+      "doc_slots": [
+        [
+          4,
+          false,
+          "mod_doc"
+        ],
+        [
+          8,
+          false,
+          "decl_doc"
+        ],
+        [
+          10,
+          false,
+          "decl_doc"
+        ],
+        [
+          69,
+          false,
+          "decl_doc"
+        ],
+        [
+          88,
+          false,
+          "decl_doc"
+        ],
+        [
+          102,
+          false,
+          "decl_doc"
+        ],
+        [
+          120,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "DiameterOfTheTwoColorNecklaceSwapGraph/Verify.lean": {
+      "code_sha256": "96d901f3e488345c87d7fb1efcdee5fef47e4b58ea510636fe9e062e376d4082",
+      "code_lines": 18,
+      "doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ],
+        [
+          6,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "DiameterOfTheTwoColorNecklaceSwapGraph/WordExtremes.lean": {
+      "code_sha256": "a0c0f1a0b0015a17cdba8789ddbb49cacd1d9774a57994caf5520d5cca16923e",
+      "code_lines": 135,
+      "doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ],
+        [
+          121,
+          false,
+          "decl_doc"
+        ],
+        [
+          126,
+          false,
+          "decl_doc"
+        ],
+        [
+          130,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    }
+  },
+  "config_sha256": {
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "lake-manifest.json": "2e67fa4c8c81db25c2c3ea6a46c4bf105e0c451f5e14fa4704e62fb0da74d6f5",
+    "lakefile.toml": "f730ba16fbee8eac8d438b0a59957227d733e0bebba1af387f8b7490141eabf9"
+  },
+  "allow_native_decide": false,
+  "fidelity_mode": true,
+  "audit": {
+    "ok": true,
+    "file": "audit.md"
+  },
+  "sanity": {
+    "ok": true,
+    "file": "Sanity.lean",
+    "spec_file": "Challenge.lean",
+    "theorems": [
+      "DiameterOfTheTwoColorNecklaceSwapGraph.necklace_swap_diameter_nonvacuous",
+      "DiameterOfTheTwoColorNecklaceSwapGraph.two_run_attains_diameter_nonvacuous",
+      "DiameterOfTheTwoColorNecklaceSwapGraph.even_diametral_pairs_nonvacuous",
+      "DiameterOfTheTwoColorNecklaceSwapGraph.two_run_has_prescribed_content",
+      "DiameterOfTheTwoColorNecklaceSwapGraph.wrong_content_excluded",
+      "DiameterOfTheTwoColorNecklaceSwapGraph.two_run_differs_from_alternating",
+      "DiameterOfTheTwoColorNecklaceSwapGraph.alternating_has_repeated_half",
+      "DiameterOfTheTwoColorNecklaceSwapGraph.two_run_lacks_repeated_half",
+      "DiameterOfTheTwoColorNecklaceSwapGraph.reflection_can_change_a_necklace",
+      "DiameterOfTheTwoColorNecklaceSwapGraph.swap_between_distinct_necklaces",
+      "DiameterOfTheTwoColorNecklaceSwapGraph.swap_has_no_self_edge",
+      "DiameterOfTheTwoColorNecklaceSwapGraph.block_cannot_alternate_in_one_swap"
+    ],
+    "nonvacuous_witnesses": 3,
+    "positive_tests": 3,
+    "negative_tests": 6,
+    "errors": []
+  },
+  "blind_spec": null
+}

@@ -1,0 +1,15 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "DiameterOfTheTwoColorNecklaceSwapGraph.necklace_swap_diameter",
+    "DiameterOfTheTwoColorNecklaceSwapGraph.two_run_attains_diameter",
+    "DiameterOfTheTwoColorNecklaceSwapGraph.even_diametral_pairs"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "packet_sha256": "752de4b364b922061386bd1ed1e5e0cd64b01e5625ea664b56d92e18669fd0df",
+  "model": "claude-opus-5-5",
+  "family": "anthropic",
+  "definitions": [
+    {
+      "name": "DiameterOfTheTwoColorNecklaceSwapGraph.FixedContentNecklace",
+      "english": "For natural numbers s and t, FixedContentNecklace s t is the type of all cycles of Booleans c (a Lean Cycle Bool: a finite list of Booleans taken up to cyclic rotation ONLY; two lists name the same cycle iff one is a rotation of the other; reversal/reflection is NOT identified) such that the multiset of entries of c contains exactly s copies of true and exactly t copies of false. In words: the oriented (rotation-only, not bracelet) binary necklaces of length s + t with exactly s beads of colour true and t beads of colour false. An element is a cycle together with a proof of the two counts; the coercion from an element x to Cycle Bool returns the underlying cycle. No hypothesis on s, t: the type is defined for all s, t in N, is always finite and nonempty (it contains true^s false^t), and has exactly one element when s = 0, t = 0, s = 1 or t = 1 (e.g. FixedContentNecklace 0 0 contains only the empty cycle)."
+    },
+    {
+      "name": "DiameterOfTheTwoColorNecklaceSwapGraph.hasRepeatedHalf",
+      "english": "A cycle of Booleans c has a repeated half iff there exists a list of Booleans w (of any length, possibly empty, and itself possibly periodic / non-primitive) such that c is the rotation class of the concatenation w ++ w. Equivalently: c has even length n and is invariant under rotation by n/2 (some, equivalently every, list representing c is a square ww), i.e. c has a period dividing n/2. For a cycle with s trues and t falses this forces s and t to be even and w to contain s/2 trues and t/2 falses. The empty cycle has a repeated half (w = []); a cycle whose smallest period is n/4 (e.g. 10101010 = (1010)(1010)) also has one."
+    },
+    {
+      "name": "DiameterOfTheTwoColorNecklaceSwapGraph.necklaceSwapGraph",
+      "english": "For natural numbers s and t, necklaceSwapGraph s t is the simple graph on the vertex set FixedContentNecklace s t built by SimpleGraph.fromRel from the relation R(x, y): there is a list of Booleans tail such that the underlying cycle of x is the rotation class of [true, false] ++ tail and the underlying cycle of y is the rotation class of [false, true] ++ tail. fromRel makes x and y adjacent iff x is not equal to y and (R(x, y) or R(y, x)); the graph is undirected and loopless. In words: two distinct necklaces are adjacent iff one is obtained from the other by exchanging the two beads at a single pair of cyclically consecutive positions (the wrap-around pair last/first counts) that carry different colours. A swap whose result is the same necklace up to rotation (e.g. s = t = 1, or 10100 -> 10010 when s = 2, t = 3) contributes no edge. Swaps preserve the colour counts, so the relation stays inside the fixed-content vertex set. Every edge has length 1."
+    },
+    {
+      "name": "DiameterOfTheTwoColorNecklaceSwapGraph.twoRunCycle",
+      "english": "For natural numbers s and t, twoRunCycle s t is the cycle of Booleans given by the rotation class of the list consisting of s copies of true followed by t copies of false: the necklace true^s false^t, which for s, t >= 1 has exactly one maximal run of each colour. It has s trues and t falses, so it underlies a vertex of FixedContentNecklace s t."
+    }
+  ],
+  "renderings": [
+    {
+      "lean_theorem": "DiameterOfTheTwoColorNecklaceSwapGraph.even_diametral_pairs",
+      "english": "For all natural numbers s and t with s > 0, t > 0, s even and t even, and for all vertices x and y of necklaceSwapGraph s t (ordered, x = y allowed): the extended graph distance from x to y (in N union {infinity}; infinity iff y is unreachable from x) equals the extended diameter of necklaceSwapGraph s t (the supremum of extended distances over all ordered vertex pairs) if and only if EITHER the underlying cycle of x is the two-run necklace true^s false^t AND the underlying cycle of y has a repeated half (is a rotation class w ++ w), OR the underlying cycle of y is the two-run necklace AND the underlying cycle of x has a repeated half. Parsing: the universal quantifiers cover the whole biconditional; within the right side \"and\" binds tighter than \"or\". In words: when both colour counts are positive and even, the diametral pairs are exactly the pairs {two-run necklace, a necklace invariant under rotation by half its length}, in either order. No claim is made when s or t is odd. The diagonal x = y is excluded on both sides (the two-run necklace has no repeated half for s, t >= 1, and the diameter is >= 1 here)."
+    },
+    {
+      "lean_theorem": "DiameterOfTheTwoColorNecklaceSwapGraph.necklace_swap_diameter",
+      "english": "For all natural numbers s and t with s > 0 and t > 0, the extended diameter of necklaceSwapGraph s t (in N union {infinity}) equals the cast to N union {infinity} of the natural number min( floor( t * floor(s^2 / 4) / s ), floor( s * floor(t^2 / 4) / t ) ), where every division is natural-number floor division and the terms parse as (t * (s^2 / 4)) / s and (s * (t^2 / 4)) / t (multiplication and division are left-associative at equal precedence; the power binds tighter). The divisors 4, s and t are all nonzero under the hypotheses, so no 0/0 junk value occurs. Because the right side is a cast natural number, the diameter is finite, so the graph is connected and its ordinary diameter is that number. By parity: both even gives st/4; s even and t odd gives floor(s(t^2 - 1)/(4t)); s odd and t even gives floor(t(s^2 - 1)/(4s)); both odd gives floor(b(a^2 - 1)/(4a)) with a = min(s, t), b = max(s, t). In particular the diameter is 0 when s = 1 or t = 1 (one vertex). The inner floor of s^2/4 (and t^2/4) is load-bearing: e.g. s = 1, t = 4 gives 0, whereas floor(st/4) = 1."
+    },
+    {
+      "lean_theorem": "DiameterOfTheTwoColorNecklaceSwapGraph.two_run_attains_diameter",
+      "english": "For all natural numbers s and t with s > 0 and t > 0, there exist vertices x and y of necklaceSwapGraph s t such that the underlying cycle of x is the two-run necklace true^s false^t and the extended distance from x to y equals the extended diameter of the graph. In words: the two-run necklace is an endpoint of a diametral pair (its eccentricity equals the diameter). On its own the equation is in N union {infinity}; together with necklace_swap_diameter (same hypotheses) the common value is the finite formula value. It holds trivially with y = x when the diameter is 0 (s = 1 or t = 1). It does not say the two-run necklace is the only such vertex, nor which y attain the diameter."
+    }
+  ]
+}

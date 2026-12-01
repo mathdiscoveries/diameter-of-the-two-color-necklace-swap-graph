@@ -1,0 +1,77 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Diameter of the two-color necklace swap graph"
+  description: >-
+    For positive integers s and t, let G(s, t) be the adjacent-swap graph on oriented two-color
+    necklaces with s black and t white beads (binary words up to cyclic rotation only), where two
+    distinct necklaces are adjacent when exchanging one pair of neighboring opposite-colored beads
+    turns one into the other. Let M(q) = floor(q^2 / 4) and
+    D(s, t) = min(floor(t M(s) / s), floor(s M(t) / t)). This Lean 4 + Mathlib formalization
+    proves that for all positive s and t, G(s, t) is connected with exact diameter D(s, t), and
+    that the two-run necklace B^s W^t is always an endpoint of a diametral pair. For positive even
+    s and t, it further proves that an ordered pair lies at distance D(s, t) if and only if one
+    endpoint is B^s W^t and the other admits a repeated-half representative ww. Companion paper and
+    verification archive: https://mathdiscoveries.org/results/diameter-of-the-two-color-necklace-swap-graph
+  authors:
+    - "Tyler B. Hughes"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Tyler B. Hughes"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C12", "05A05", "68R15"]
+
+sources:
+  - title: "Diameter of the two-color necklace swap graph"
+    authors:
+      - "Tyler B. Hughes"
+    id: "https://mathdiscoveries.org/results/diameter-of-the-two-color-necklace-swap-graph"
+    type: paper
+    location: "https://mathdiscoveries.org/results/diameter-of-the-two-color-necklace-swap-graph"
+    relationship: formalizes
+    author_endorsement: participated
+    note: "The companion paper. It states and proves in writing the compared statements of this package, and the Lean work formalizes them. Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+
+related_formalizations: []
+
+status:
+  scope: "Lean 4 + Mathlib formalization (zero sorry, zero native_decide, standard axioms only). Covers all 3 of 3 main results and all 3 of 3 abstract claims in Lean."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+
+automation:
+  methods:
+    - method: agent
+      models: []
+      framework: "AI systems"
+      tool_setup: "AI systems."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "local machine"
+      prompting_notes: "Goal-directed mathematical discovery and Lean 4 formalization."
+  spend_usd: "not tracked"
+  notes: "Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+
+fidelity:
+  divergences: "None."
+
+review:
+  status: agent-reviewed
+  reviewers:
+    - "AI review systems"
+  notes: "Checked via DiameterOfTheTwoColorNecklaceSwapGraph/Verify.lean (zero sorry, zero native_decide, standard axioms only). Independent kernel verification is recorded in Palomar's mechanical verification report. No human mathematician has yet refereed the proof."
+
+alignment:
+  namespace: "DiameterOfTheTwoColorNecklaceSwapGraph"
+  theorems:
+    - name: "necklace_swap_diameter"
+      informal: "Theorem 1 (Diameter). For all positive integers s and t, G(s, t) is connected and its extended diameter equals D(s, t) = min(floor(t * floor(s^2 / 4) / s), floor(s * floor(t^2 / 4) / t))."
+    - name: "two_run_attains_diameter"
+      informal: "Theorem 2 (Two-run endpoint). For all positive integers s and t, there exist necklaces x and y with x = R(s, t) and d(x, y) = D(s, t)."
+    - name: "even_diametral_pairs"
+      informal: "Theorem 3 (Even contents). For all positive even integers s and t and every ordered pair of necklaces (x, y), d(x, y) = D(s, t) if and only if either x = R(s, t) and y has a repeated-half representative ww, or y = R(s, t) and x has a repeated-half representative ww."

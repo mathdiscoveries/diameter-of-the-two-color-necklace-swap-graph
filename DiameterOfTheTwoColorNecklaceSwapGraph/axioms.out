@@ -1,0 +1,19 @@
+'DiameterOfTheTwoColorNecklaceSwapGraph.necklace_swap_diameter' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DiameterOfTheTwoColorNecklaceSwapGraph.two_run_attains_diameter' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DiameterOfTheTwoColorNecklaceSwapGraph.even_diametral_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiameterOfTheTwoColorNecklaceSwapGraph.necklace_swap_diameter_nonvacuous' does not depend on any axioms
+'DiameterOfTheTwoColorNecklaceSwapGraph.two_run_attains_diameter_nonvacuous' does not depend on any axioms
+'DiameterOfTheTwoColorNecklaceSwapGraph.even_diametral_pairs_nonvacuous' depends on axioms: [propext, Quot.sound]
+'DiameterOfTheTwoColorNecklaceSwapGraph.two_run_has_prescribed_content' depends on axioms: [propext, Quot.sound]
+'DiameterOfTheTwoColorNecklaceSwapGraph.wrong_content_excluded' depends on axioms: [propext, Quot.sound]
+'DiameterOfTheTwoColorNecklaceSwapGraph.two_run_differs_from_alternating' depends on axioms: [propext, Quot.sound]
+'DiameterOfTheTwoColorNecklaceSwapGraph.alternating_has_repeated_half' depends on axioms: [propext, Quot.sound]
+'DiameterOfTheTwoColorNecklaceSwapGraph.two_run_lacks_repeated_half' depends on axioms: [propext, Quot.sound]
+'DiameterOfTheTwoColorNecklaceSwapGraph.reflection_can_change_a_necklace' depends on axioms: [propext, Quot.sound]
+'DiameterOfTheTwoColorNecklaceSwapGraph.swap_between_distinct_necklaces' depends on axioms: [propext, Quot.sound]
+'DiameterOfTheTwoColorNecklaceSwapGraph.swap_has_no_self_edge' depends on axioms: [propext, Quot.sound]
+'DiameterOfTheTwoColorNecklaceSwapGraph.block_cannot_alternate_in_one_swap' depends on axioms: [propext, Quot.sound]

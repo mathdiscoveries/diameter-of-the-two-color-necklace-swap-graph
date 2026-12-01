@@ -1,0 +1,72 @@
+{
+  "schema_version": 2,
+  "sources_sha256": "480a53f0362e4c81e7b8087661d24f310febe9c64bc65ffcdaf3401de3e22157",
+  "packet_sha256": "752de4b364b922061386bd1ed1e5e0cd64b01e5625ea664b56d92e18669fd0df",
+  "spec_author": {
+    "model": "gpt-6.2-astra",
+    "family": "openai"
+  },
+  "spec_author_check": {
+    "theorem_statements": 3,
+    "theorems_with_kernel_bound_witnesses": 3,
+    "definitions_with_positive_and_negative_tests": 4,
+    "axiom_clean_sanity_theorems": 12,
+    "source_path": "sources/report.md",
+    "source_sha256": "22fa5e03524efd88df64caccb532b354f6561dd1b5fe261543a4cbfc4e4715b5",
+    "spec_file": "Challenge.lean",
+    "spec_sha256": "eb43b07af46d4761193972fef77d1c909a5ff5957ac23c9767ab92820a519183",
+    "packet_sha256": "752de4b364b922061386bd1ed1e5e0cd64b01e5625ea664b56d92e18669fd0df"
+  },
+  "auditors": [
+    {
+      "seat": "blind",
+      "model": "claude-opus-5-5",
+      "family": "anthropic",
+      "verdict": "PASS",
+      "blocking_reds": 0,
+      "audited_at": "2026-12-01T14:08:34Z"
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "C1_necklace_swap_diameter",
+      "informal_statement": "**Diameter** (`necklace_swap_diameter`). For every $s,t>0$, the extended diameter of $G(s,t)$ is the finite natural number $$ D(s,t)=\\min\\left\\{\\left\\lfloor\\tfrac{tM(s)}s\\right\\rfloor, \\left\\lfloor\\tfrac{sM(t)}t\\right\\rfloor\\right\\}. $$",
+      "lean_theorem": "DiameterOfTheTwoColorNecklaceSwapGraph.necklace_swap_diameter",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "nonvacuous_witness": "DiameterOfTheTwoColorNecklaceSwapGraph.necklace_swap_diameter_nonvacuous",
+      "lean_statement_sha256": "842762ac4cddd14590a8c8038e08eb067e79d04cda585b53d56997f5c309b20e",
+      "notes": "Hypotheses 0 < s and 0 < t match \"for every s,t>0\". The right side is the cast to extended naturals of min (t * (s ^ 2 / 4) / s) (s * (t ^ 2 / 4) / t), parsed (kernel term) as floor(t*floor(s^2/4)/s) and floor(s*floor(t^2/4)/t), which is exactly min{floor(tM(s)/s), floor(sM(t)/t)} with M(q)=floor(q^2/4) as defined in the source statements section. A cast natural number on the right makes the extended diameter finite, so connectedness (claimed in the source proof and in the metadata) is a consequence. The graph is the rotation-only adjacent-swap graph of the source, including the wrap-around pair, with loops removed. Independent brute force of the frozen definitions: diameter equals the formula and the graph is connected for all 153 ordered contents with s+t<=18."
+    },
+    {
+      "claim_id": "C2_two_run_attains_diameter",
+      "informal_statement": "**Two-run endpoint** (`two_run_attains_diameter`). For every $s,t>0$ there are vertices $x,y$ with $x=R(s,t)$ and distance $D(s,t)$.",
+      "lean_theorem": "DiameterOfTheTwoColorNecklaceSwapGraph.two_run_attains_diameter",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "nonvacuous_witness": "DiameterOfTheTwoColorNecklaceSwapGraph.two_run_attains_diameter_nonvacuous",
+      "lean_statement_sha256": "4459fed392a72f1b82c97f26e83fb63b556c12109db0b3699607b2648c12a8e8",
+      "notes": "Lean states existence of x, y with x.val = twoRunCycle s t (the class of B^sW^t, true = black) and edist x y = ediam. The source says distance D(s,t). Under identical hypotheses C1 proves ediam = D(s,t), so the two statements are interderivable and the top = top reading of a disconnected graph is excluded. No uniqueness of the two-run endpoint is claimed in either text. Brute force: the two-run vertex has eccentricity equal to the diameter for all ordered contents with s+t<=18."
+    },
+    {
+      "claim_id": "C3_even_diametral_pairs",
+      "informal_statement": "**All even-content diametral pairs** (`even_diametral_pairs`). For every positive even $s,t$ and every ordered pair of vertices $x,y$, their distance is the diameter if and only if one of the following holds. Either $x=R(s,t)$ and $y$ is represented by $ww$ for some binary word $w$, or $y=R(s,t)$ and $x$ is represented by such a word.",
+      "lean_theorem": "DiameterOfTheTwoColorNecklaceSwapGraph.even_diametral_pairs",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "nonvacuous_witness": "DiameterOfTheTwoColorNecklaceSwapGraph.even_diametral_pairs_nonvacuous",
+      "lean_statement_sha256": "84b7eeb4360cd6d36332506cfccb1c2554dd588d60456d8f8a0c415b33f77638",
+      "notes": "Hypotheses 0 < s, 0 < t, Even s, Even t match \"every positive even s,t\"; the universally quantified x, y are ordered and the diagonal is allowed, as in the source. The right side is the source disjunction verbatim: (x = R and y has a ww representative) or (y = R and x has one). hasRepeatedHalf is \"exists w : List Bool, c = Cycle.ofList (w ++ w)\", i.e. \"represented by ww for some binary word w\", with non-primitive w allowed, which the source proof explicitly intends (\"whether or not a smaller period also occurs\"). No odd-parity characterization is claimed in either text. Brute force: the biconditional holds on all 15,409,354 ordered pairs of the even contents with s+t<=18."
+    }
+  ],
+  "footgun_signoffs": [
+    {
+      "declaration": "DiameterOfTheTwoColorNecklaceSwapGraph.necklace_swap_diameter",
+      "kind": "division_operator",
+      "justification": "All four divisions are natural-number floor divisions, as the source requires (\"All four divisions in the diameter formula involve floors as displayed\"). Kernel term: HDiv.hDiv (HMul.hMul t (HDiv.hDiv (HPow.hPow s 2) 4)) s and its mirror, i.e. floor(t*floor(s^2/4)/s); power binds tighter than * and /, which associate left. Divisors are 4, s and t, all nonzero under 0 < s and 0 < t, so no division-by-zero junk value is reachable. The inner floor is load-bearing and intended (it is M(s)); dropping it would give floor(st/4), false at (s,t)=(1,4). min is taken in N before the monotone cast, so its placement is immaterial. Values checked equal to brute-force diameters for every ordered content with s+t<=18."
+    }
+  ]
+}

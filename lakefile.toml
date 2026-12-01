@@ -1,0 +1,23 @@
+name = "diameter_of_the_two_color_necklace_swap_graph"
+version = "0.1.0"
+defaultTargets = ["DiameterOfTheTwoColorNecklaceSwapGraph", "Challenge", "Solution"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.35.0"
+
+[[lean_lib]]
+name = "DiameterOfTheTwoColorNecklaceSwapGraph"
+
+[[lean_lib]]
+name = "Challenge"
+roots = ["Challenge"]
+
+[[lean_lib]]
+name = "Solution"
+roots = ["Solution"]

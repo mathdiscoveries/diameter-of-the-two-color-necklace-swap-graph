@@ -1,0 +1,67 @@
+{
+  "definitions": [
+    {
+      "kind": "def",
+      "name": "DiameterOfTheTwoColorNecklaceSwapGraph.FixedContentNecklace",
+      "type": "ℕ → ℕ → Type",
+      "value": "fun (s t : ℕ) => { c : Cycle Bool // Multiset.count true c.toMultiset = s ∧ Multiset.count false c.toMultiset = t }"
+    },
+    {
+      "kind": "def",
+      "name": "DiameterOfTheTwoColorNecklaceSwapGraph.hasRepeatedHalf",
+      "type": "Cycle Bool → Prop",
+      "value": "fun (c : Cycle Bool) => ∃ (w : List Bool), c = ↑(w ++ w)",
+      "value_typed": "fun (c : Cycle Bool) => ∃ (w : List Bool), c = (↑(w ++ w) : Cycle Bool)"
+    },
+    {
+      "kind": "def",
+      "name": "DiameterOfTheTwoColorNecklaceSwapGraph.necklaceSwapGraph",
+      "type": "(s t : ℕ) → SimpleGraph (DiameterOfTheTwoColorNecklaceSwapGraph.FixedContentNecklace s t)",
+      "value": "fun (s t : ℕ) =>\n  SimpleGraph.fromRel fun (x y : DiameterOfTheTwoColorNecklaceSwapGraph.FixedContentNecklace s t) =>\n    ∃ (tail : List Bool), ↑x = ↑(true :: false :: tail) ∧ ↑y = ↑(false :: true :: tail)",
+      "value_typed": "fun (s t : ℕ) =>\n  SimpleGraph.fromRel fun (x y : DiameterOfTheTwoColorNecklaceSwapGraph.FixedContentNecklace s t) =>\n    ∃ (tail : List Bool),\n      (↑x : Cycle Bool) = (↑(true :: false :: tail) : Cycle Bool) ∧\n        (↑y : Cycle Bool) = (↑(false :: true :: tail) : Cycle Bool)"
+    },
+    {
+      "kind": "def",
+      "name": "DiameterOfTheTwoColorNecklaceSwapGraph.twoRunCycle",
+      "type": "ℕ → ℕ → Cycle Bool",
+      "value": "fun (s t : ℕ) => ↑(List.replicate s true ++ List.replicate t false)",
+      "value_typed": "fun (s t : ℕ) => (↑(List.replicate s true ++ List.replicate t false) : Cycle Bool)"
+    }
+  ],
+  "footguns": [
+    {
+      "declaration": "DiameterOfTheTwoColorNecklaceSwapGraph.necklace_swap_diameter",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "kind": "division_operator"
+    }
+  ],
+  "kind": "ourotrix-fidelity-packet",
+  "schema_version": 1,
+  "spec_module": "Challenge",
+  "theorems": [
+    {
+      "name": "DiameterOfTheTwoColorNecklaceSwapGraph.even_diametral_pairs",
+      "statement": "∀ (s t : ℕ), 0 < s → 0 < t → Even s → Even t → ∀ (x y : DiameterOfTheTwoColorNecklaceSwapGraph.FixedContentNecklace s t), (DiameterOfTheTwoColorNecklaceSwapGraph.necklaceSwapGraph s t).edist x y = (DiameterOfTheTwoColorNecklaceSwapGraph.necklaceSwapGraph s t).ediam ↔ ↑x = DiameterOfTheTwoColorNecklaceSwapGraph.twoRunCycle s t ∧ DiameterOfTheTwoColorNecklaceSwapGraph.hasRepeatedHalf ↑y ∨ ↑y = DiameterOfTheTwoColorNecklaceSwapGraph.twoRunCycle s t ∧ DiameterOfTheTwoColorNecklaceSwapGraph.hasRepeatedHalf ↑x",
+      "statement_sha256": "84b7eeb4360cd6d36332506cfccb1c2554dd588d60456d8f8a0c415b33f77638",
+      "statement_typed": "∀ (s t : ℕ), 0 < s → 0 < t → Even s → Even t → ∀ (x y : DiameterOfTheTwoColorNecklaceSwapGraph.FixedContentNecklace s t), (DiameterOfTheTwoColorNecklaceSwapGraph.necklaceSwapGraph s t).edist x y = (DiameterOfTheTwoColorNecklaceSwapGraph.necklaceSwapGraph s t).ediam ↔ (↑x : Cycle Bool) = DiameterOfTheTwoColorNecklaceSwapGraph.twoRunCycle s t ∧ DiameterOfTheTwoColorNecklaceSwapGraph.hasRepeatedHalf (↑y : Cycle Bool) ∨ (↑y : Cycle Bool) = DiameterOfTheTwoColorNecklaceSwapGraph.twoRunCycle s t ∧ DiameterOfTheTwoColorNecklaceSwapGraph.hasRepeatedHalf (↑x : Cycle Bool)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℕ∞"
+      ],
+      "name": "DiameterOfTheTwoColorNecklaceSwapGraph.necklace_swap_diameter",
+      "statement": "∀ (s t : ℕ), 0 < s → 0 < t → (DiameterOfTheTwoColorNecklaceSwapGraph.necklaceSwapGraph s t).ediam = ↑(min (t * (s ^ 2 / 4) / s) (s * (t ^ 2 / 4) / t))",
+      "statement_sha256": "842762ac4cddd14590a8c8038e08eb067e79d04cda585b53d56997f5c309b20e",
+      "statement_typed": "∀ (s t : ℕ), 0 < s → 0 < t → (DiameterOfTheTwoColorNecklaceSwapGraph.necklaceSwapGraph s t).ediam = (↑(min (t * (s ^ 2 / 4) / s) (s * (t ^ 2 / 4) / t)) : ℕ∞)"
+    },
+    {
+      "name": "DiameterOfTheTwoColorNecklaceSwapGraph.two_run_attains_diameter",
+      "statement": "∀ (s t : ℕ), 0 < s → 0 < t → ∃ (x : DiameterOfTheTwoColorNecklaceSwapGraph.FixedContentNecklace s t) (y : DiameterOfTheTwoColorNecklaceSwapGraph.FixedContentNecklace s t), ↑x = DiameterOfTheTwoColorNecklaceSwapGraph.twoRunCycle s t ∧ (DiameterOfTheTwoColorNecklaceSwapGraph.necklaceSwapGraph s t).edist x y = (DiameterOfTheTwoColorNecklaceSwapGraph.necklaceSwapGraph s t).ediam",
+      "statement_sha256": "4459fed392a72f1b82c97f26e83fb63b556c12109db0b3699607b2648c12a8e8",
+      "statement_typed": "∀ (s t : ℕ), 0 < s → 0 < t → ∃ (x : DiameterOfTheTwoColorNecklaceSwapGraph.FixedContentNecklace s t) (y : DiameterOfTheTwoColorNecklaceSwapGraph.FixedContentNecklace s t), (↑x : Cycle Bool) = DiameterOfTheTwoColorNecklaceSwapGraph.twoRunCycle s t ∧ (DiameterOfTheTwoColorNecklaceSwapGraph.necklaceSwapGraph s t).edist x y = (DiameterOfTheTwoColorNecklaceSwapGraph.necklaceSwapGraph s t).ediam"
+    }
+  ]
+}
