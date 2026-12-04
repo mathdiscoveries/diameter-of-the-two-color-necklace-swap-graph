@@ -30,6 +30,11 @@
       "identifier": "https://mathdiscoveries.org/results/diameter-of-the-two-color-necklace-swap-graph",
       "relation": "isSupplementTo",
       "resource_type": "other"
+    },
+    {
+      "identifier": "10.1007/s00453-012-9734-3",
+      "relation": "references",
+      "resource_type": "publication-article"
     }
   ],
   "notes": "Unrefereed. Generated and checked by AI systems. No human mathematician has yet refereed the proof."

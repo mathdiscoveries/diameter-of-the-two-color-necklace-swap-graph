@@ -34,6 +34,23 @@ sources:
     relationship: formalizes
     author_endorsement: participated
     note: "The companion paper. It states and proves in writing the compared statements of this package, and the Lean work formalizes them. Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/diameter-of-the-two-color-necklace-swap-graph."
+  - title: "Necklaces, convolutions, and X+Y"
+    authors:
+      - "D. Bremner"
+      - "T. M. Chan"
+      - "E. D. Demaine"
+      - "J. Erickson"
+      - "F. Hurtado"
+      - "J. Iacono"
+      - "S. Langerman"
+      - "M. Pătraşcu"
+      - "P. Taslakian"
+    id: "https://doi.org/10.1007/s00453-012-9734-3"
+    type: paper
+    location: "Algorithmica 69 (2014), 294–314"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background source that poses the problem or supplies definitions used in this formalization (distinct from the companion paper presenting the proof). Necklace alignment problems under rotation and cyclic distances."
 
 related_formalizations: []
 
