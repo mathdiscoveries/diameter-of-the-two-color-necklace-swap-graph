@@ -34,6 +34,48 @@ sources:
     relationship: formalizes
     author_endorsement: participated
     note: "The companion paper. It states and proves in writing the compared statements of this package, and the Lean work formalizes them. Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/diameter-of-the-two-color-necklace-swap-graph."
+  - title: "A comparison of rhythmic similarity measures"
+    authors:
+      - "G. T. Toussaint"
+    id: "https://doi.org/10.5281/zenodo.1416812"
+    type: paper
+    location: "Proc. ISMIR 2004 / TR SOCS-TR-2004.6 (2004)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background source introducing rhythmic swap distance on binary sequences."
+  - title: "The geometry of musical rhythm"
+    authors:
+      - "G. T. Toussaint"
+    id: "https://doi.org/10.1007/11589440_20"
+    type: paper
+    location: "Discrete and Computational Geometry (JCDCG 2004), LNCS 3742, Springer (2005), 198–212"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background source introducing cyclic/necklace swap distance on binary rhythms and its earth-mover distance connection."
+  - title: "Necklace swap problem for rhythmic similarity measures"
+    authors:
+      - "Y. J. Pinzón Ardila"
+      - "R. Clifford"
+      - "M. Mohamed"
+    id: "https://doi.org/10.1007/11575832_27"
+    type: paper
+    location: "SPIRE 2005, LNCS 3772, Springer (2005), 234–245"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Paper-level background citation (abstract and bibliographic record checked; paywalled chapter not read) on algorithmic computation of pairwise cyclic swap distance between two fixed binary necklaces."
+  - title: "Necklace swap problem for rhythmic similarity measures"
+    authors:
+      - "Y. J. Pinzón Ardila"
+      - "R. Clifford"
+      - "C. S. Iliopoulos"
+      - "G. M. Landau"
+      - "M. Mohamed"
+    id: "https://doi.org/10.1142/S0219876208001583"
+    type: paper
+    location: "Int. J. Comput. Methods 05 (2008), no. 3, 351–363"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Paper-level background citation (abstract, bibliographic record, and citation cross-check in Bremner et al. checked; paywalled body not read) on algorithmic pairwise cyclic swap distance between two fixed necklaces."
   - title: "Necklaces, convolutions, and X+Y"
     authors:
       - "D. Bremner"
@@ -51,6 +93,32 @@ sources:
     relationship: background
     author_endorsement: not-contacted
     note: "Background source that poses the problem or supplies definitions used in this formalization (distinct from the companion paper presenting the proof). Necklace alignment problems under rotation and cyclic distances."
+  - title: "Token graphs"
+    authors:
+      - "R. Fabila-Monroy"
+      - "D. Flores-Peñaloza"
+      - "C. Huemer"
+      - "F. Hurtado"
+      - "J. Urrutia"
+      - "D. R. Wood"
+    id: "https://arxiv.org/abs/0910.4774"
+    type: paper
+    location: "Graphs Combin. 28 (2012), 365–380"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background source on connectivity and diameter bounds for unquotiented k-token graphs prior to cyclic rotational quotienting."
+  - title: "A general method to find the spectrum and eigenspaces of the k-token of a cycle, and 2-token through continuous fractions"
+    authors:
+      - "M. A. Reyes"
+      - "C. Dalfó"
+      - "M. A. Fiol"
+      - "A. Messegué"
+    id: "https://arxiv.org/abs/2403.20148"
+    type: paper
+    location: "arXiv:2403.20148v1 (2024)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background source whose rotational-orbit base graph of the 2-token graph of a cycle yields the s = 2 or t = 2 specialization."
 
 related_formalizations: []
 
@@ -65,23 +133,22 @@ automation:
     - method: agent
       models: []
       framework: "AI systems"
-      tool_setup: "AI systems."
+      tool_setup: "Human-directed automated research and Lean 4 formalization workflow using AI systems paired with local Lean 4 kernel checking (lake build on Solution.lean and the implementation library, plus Verify.lean axiom checks on the implementation library, while Challenge.lean holds Palomar Comparator sorry placeholders; independent Palomar Comparator verification runs in the Palomar submission pipeline after submission); individual AI model versions and session logs are unrecorded in this archive."
       cost:
         wall_time: "not tracked"
         spend_usd: "not tracked"
         hardware: "local machine"
-      prompting_notes: "Goal-directed mathematical discovery and Lean 4 formalization."
+      prompting_notes: "The human author selected the problem scope, built and operated the automated workflow, and curated the published repository; automated AI systems carried out mathematical discovery, proof drafting, Lean 4 formalization, and statement-fidelity checks, while local mechanical checking was performed by the Lean 4 kernel (`lake build` and separate `lake build DiameterOfTheTwoColorNecklaceSwapGraph.Verify` axiom checks) and local specification comparisons. Independent Palomar Comparator verification is pending submission."
   spend_usd: "not tracked"
-  notes: "Generated and checked by AI systems. No human mathematician has yet refereed the proof."
-
+  notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel (lake build on Solution.lean and the implementation library, plus Verify.lean axiom checks on the implementation library) performed local mechanical proof checking (Challenge.lean holds Palomar Comparator sorry placeholders; independent Palomar Comparator verification runs in the Palomar submission pipeline after submission). Specific AI model names, versions, and prompt transcripts are unrecorded in this repository (models: []). No human mathematician has yet refereed the proof."
 fidelity:
   divergences: "None."
 
 review:
   status: agent-reviewed
   reviewers:
-    - "AI review systems"
-  notes: "Checked via DiameterOfTheTwoColorNecklaceSwapGraph/Verify.lean (zero sorry, zero native_decide, standard axioms only). Independent kernel verification is recorded in Palomar's mechanical verification report. No human mathematician has yet refereed the proof."
+    - "AI systems (automated statement-fidelity assessment)"
+  notes: "Locally checked via default `lake build` (DiameterOfTheTwoColorNecklaceSwapGraph including Sanity.lean, Challenge, and Solution), separate `lake build DiameterOfTheTwoColorNecklaceSwapGraph.Verify` (92 `#print axioms` checks; zero sorry in Solution.lean and the proof library, zero native_decide, standard axioms only; Challenge.lean holds the intentional Palomar Comparator sorry placeholders), and local specification-comparison checks recorded in DiameterOfTheTwoColorNecklaceSwapGraph/receipt.json. Independent Palomar Comparator verification and automated editorial review take place in the Palomar submission pipeline after submission. An automated statement-fidelity assessment examined the 3 formal theorem statements, definitions, sanity witnesses, and domain guards against the informal mathematical claims; the pinned DiameterOfTheTwoColorNecklaceSwapGraph/fidelity.json records the claim-mapping ledger, hypothesis-satisfiability witness references, and domain/quantifier signoffs (internal auditor session entries and raw verdicts are omitted from the public export). No human mathematician has yet refereed the proof."
 
 alignment:
   namespace: "DiameterOfTheTwoColorNecklaceSwapGraph"

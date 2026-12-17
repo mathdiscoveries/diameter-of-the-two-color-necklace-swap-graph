@@ -1,19 +1,154 @@
-'DiameterOfTheTwoColorNecklaceSwapGraph.necklace_swap_diameter' depends on axioms: [propext,
+'DiameterOfTheTwoColorNecklaceSwapGraph.ParticleStep.cost_le_one' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
-'DiameterOfTheTwoColorNecklaceSwapGraph.two_run_attains_diameter' depends on axioms: [propext,
+'DiameterOfTheTwoColorNecklaceSwapGraph.alternating_has_repeated_half' depends on axioms: [propext, Quot.sound]
+'DiameterOfTheTwoColorNecklaceSwapGraph.block_cannot_alternate_in_one_swap' depends on axioms: [propext, Quot.sound]
+'DiameterOfTheTwoColorNecklaceSwapGraph.count_false_gapWord' depends on axioms: [propext, Quot.sound]
+'DiameterOfTheTwoColorNecklaceSwapGraph.count_map_not' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiameterOfTheTwoColorNecklaceSwapGraph.count_true_gapWord' depends on axioms: [propext, Quot.sound]
+'DiameterOfTheTwoColorNecklaceSwapGraph.cycleCost_add_antipode' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DiameterOfTheTwoColorNecklaceSwapGraph.cycleCost_add_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiameterOfTheTwoColorNecklaceSwapGraph.cycleCost_eq_natAbs' depends on axioms: [propext, Quot.sound]
+'DiameterOfTheTwoColorNecklaceSwapGraph.cycleCost_laplacian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiameterOfTheTwoColorNecklaceSwapGraph.cycleCost_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiameterOfTheTwoColorNecklaceSwapGraph.cycleCost_one_le' depends on axioms: [propext, Quot.sound]
+'DiameterOfTheTwoColorNecklaceSwapGraph.cycleCost_pred_or_succ' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DiameterOfTheTwoColorNecklaceSwapGraph.cycleCost_strict_add_or_sub' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DiameterOfTheTwoColorNecklaceSwapGraph.cycleCost_zero' depends on axioms: [propext, Quot.sound]
+'DiameterOfTheTwoColorNecklaceSwapGraph.decodeGaps_gapWord' depends on axioms: [propext]
+'DiameterOfTheTwoColorNecklaceSwapGraph.decodeGaps_rebuild' depends on axioms: [propext]
+'DiameterOfTheTwoColorNecklaceSwapGraph.decodeGaps_replicate_append' depends on axioms: [propext]
+'DiameterOfTheTwoColorNecklaceSwapGraph.edist_eq_rotation_matching' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DiameterOfTheTwoColorNecklaceSwapGraph.edist_le_labelledCost' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
 'DiameterOfTheTwoColorNecklaceSwapGraph.even_diametral_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
-'DiameterOfTheTwoColorNecklaceSwapGraph.necklace_swap_diameter_nonvacuous' does not depend on any axioms
-'DiameterOfTheTwoColorNecklaceSwapGraph.two_run_attains_diameter_nonvacuous' does not depend on any axioms
 'DiameterOfTheTwoColorNecklaceSwapGraph.even_diametral_pairs_nonvacuous' depends on axioms: [propext, Quot.sound]
-'DiameterOfTheTwoColorNecklaceSwapGraph.two_run_has_prescribed_content' depends on axioms: [propext, Quot.sound]
-'DiameterOfTheTwoColorNecklaceSwapGraph.wrong_content_excluded' depends on axioms: [propext, Quot.sound]
-'DiameterOfTheTwoColorNecklaceSwapGraph.two_run_differs_from_alternating' depends on axioms: [propext, Quot.sound]
-'DiameterOfTheTwoColorNecklaceSwapGraph.alternating_has_repeated_half' depends on axioms: [propext, Quot.sound]
-'DiameterOfTheTwoColorNecklaceSwapGraph.two_run_lacks_repeated_half' depends on axioms: [propext, Quot.sound]
+'DiameterOfTheTwoColorNecklaceSwapGraph.even_endpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiameterOfTheTwoColorNecklaceSwapGraph.even_floor_term' depends on axioms: [propext, Quot.sound]
+'DiameterOfTheTwoColorNecklaceSwapGraph.even_matching_cost_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DiameterOfTheTwoColorNecklaceSwapGraph.exists_even_pile_witness' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DiameterOfTheTwoColorNecklaceSwapGraph.exists_gapList' depends on axioms: [propext, Quot.sound]
+'DiameterOfTheTwoColorNecklaceSwapGraph.exists_gapNecklace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiameterOfTheTwoColorNecklaceSwapGraph.exists_gapWord_cons' depends on axioms: [propext]
+'DiameterOfTheTwoColorNecklaceSwapGraph.exists_matching_eq_edist' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DiameterOfTheTwoColorNecklaceSwapGraph.exists_perm_of_siteMultiplicity_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DiameterOfTheTwoColorNecklaceSwapGraph.exists_rotation_cost_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DiameterOfTheTwoColorNecklaceSwapGraph.exists_siteMultiplicity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DiameterOfTheTwoColorNecklaceSwapGraph.gapList_injective' depends on axioms: [propext, Quot.sound]
+'DiameterOfTheTwoColorNecklaceSwapGraph.gapList_rotate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiameterOfTheTwoColorNecklaceSwapGraph.gapList_rotated_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiameterOfTheTwoColorNecklaceSwapGraph.gapNecklace_eq_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiameterOfTheTwoColorNecklaceSwapGraph.gapNecklace_repeated_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DiameterOfTheTwoColorNecklaceSwapGraph.gapNecklace_twoRun_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DiameterOfTheTwoColorNecklaceSwapGraph.gapWord_append' depends on axioms: [propext]
+'DiameterOfTheTwoColorNecklaceSwapGraph.gapWord_cons' does not depend on any axioms
+'DiameterOfTheTwoColorNecklaceSwapGraph.gapWord_injective' depends on axioms: [propext]
+'DiameterOfTheTwoColorNecklaceSwapGraph.gapWord_nil' does not depend on any axioms
+'DiameterOfTheTwoColorNecklaceSwapGraph.gapWord_rotated_iff' depends on axioms: [propext, Quot.sound]
+'DiameterOfTheTwoColorNecklaceSwapGraph.gap_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiameterOfTheTwoColorNecklaceSwapGraph.gap_project' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiameterOfTheTwoColorNecklaceSwapGraph.harmonic_cycle_constant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DiameterOfTheTwoColorNecklaceSwapGraph.hasRepeatedHalf_map_not_iff' depends on axioms: [propext, Quot.sound]
+'DiameterOfTheTwoColorNecklaceSwapGraph.labelledCost_triangle' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DiameterOfTheTwoColorNecklaceSwapGraph.length_gapList' depends on axioms: [propext, Quot.sound]
+'DiameterOfTheTwoColorNecklaceSwapGraph.map_not_involutive' depends on axioms: [propext, Quot.sound]
+'DiameterOfTheTwoColorNecklaceSwapGraph.map_not_twoRunCycle' depends on axioms: [propext, Quot.sound]
+'DiameterOfTheTwoColorNecklaceSwapGraph.matching_cost_eq_of_lower' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DiameterOfTheTwoColorNecklaceSwapGraph.matching_rigidity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiameterOfTheTwoColorNecklaceSwapGraph.necklace_adj_iff_cutTransfer' depends on axioms: [propext, Quot.sound]
+'DiameterOfTheTwoColorNecklaceSwapGraph.necklace_swap_diameter' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DiameterOfTheTwoColorNecklaceSwapGraph.necklace_swap_diameter_nonvacuous' does not depend on any axioms
+'DiameterOfTheTwoColorNecklaceSwapGraph.odd_cycle_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiameterOfTheTwoColorNecklaceSwapGraph.offSiteMultiplicity_update' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DiameterOfTheTwoColorNecklaceSwapGraph.particleNecklace_edist' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DiameterOfTheTwoColorNecklaceSwapGraph.particleNecklace_fiber' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DiameterOfTheTwoColorNecklaceSwapGraph.particleNecklace_surjective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DiameterOfTheTwoColorNecklaceSwapGraph.particleNecklace_twoRun_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DiameterOfTheTwoColorNecklaceSwapGraph.particleStep_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiameterOfTheTwoColorNecklaceSwapGraph.particleStep_project' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiameterOfTheTwoColorNecklaceSwapGraph.pilePotential_antipodal_sum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DiameterOfTheTwoColorNecklaceSwapGraph.pilePotential_constant_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DiameterOfTheTwoColorNecklaceSwapGraph.pilePotential_laplacian' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'DiameterOfTheTwoColorNecklaceSwapGraph.reflection_can_change_a_necklace' depends on axioms: [propext, Quot.sound]
+'DiameterOfTheTwoColorNecklaceSwapGraph.repeatedHalf_gapWord_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DiameterOfTheTwoColorNecklaceSwapGraph.siteMultiplicity_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiameterOfTheTwoColorNecklaceSwapGraph.siteMultiplicity_comp_perm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DiameterOfTheTwoColorNecklaceSwapGraph.siteMultiplicity_split' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DiameterOfTheTwoColorNecklaceSwapGraph.siteMultiplicity_update' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DiameterOfTheTwoColorNecklaceSwapGraph.sum_cycleCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiameterOfTheTwoColorNecklaceSwapGraph.sum_cycleCost_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiameterOfTheTwoColorNecklaceSwapGraph.sum_gapList' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiameterOfTheTwoColorNecklaceSwapGraph.sum_matching_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiameterOfTheTwoColorNecklaceSwapGraph.sum_siteMultiplicity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiameterOfTheTwoColorNecklaceSwapGraph.swapColors_adj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiameterOfTheTwoColorNecklaceSwapGraph.swapColors_ediam' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiameterOfTheTwoColorNecklaceSwapGraph.swapColors_edist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiameterOfTheTwoColorNecklaceSwapGraph.swapColors_twice' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DiameterOfTheTwoColorNecklaceSwapGraph.swap_between_distinct_necklaces' depends on axioms: [propext, Quot.sound]
 'DiameterOfTheTwoColorNecklaceSwapGraph.swap_has_no_self_edge' depends on axioms: [propext, Quot.sound]
-'DiameterOfTheTwoColorNecklaceSwapGraph.block_cannot_alternate_in_one_swap' depends on axioms: [propext, Quot.sound]
+'DiameterOfTheTwoColorNecklaceSwapGraph.two_run_attains_diameter' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DiameterOfTheTwoColorNecklaceSwapGraph.two_run_attains_diameter_nonvacuous' does not depend on any axioms
+'DiameterOfTheTwoColorNecklaceSwapGraph.two_run_differs_from_alternating' depends on axioms: [propext, Quot.sound]
+'DiameterOfTheTwoColorNecklaceSwapGraph.two_run_has_prescribed_content' depends on axioms: [propext, Quot.sound]
+'DiameterOfTheTwoColorNecklaceSwapGraph.two_run_lacks_repeated_half' depends on axioms: [propext, Quot.sound]
+'DiameterOfTheTwoColorNecklaceSwapGraph.walk_lifts_with_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiameterOfTheTwoColorNecklaceSwapGraph.wrong_content_excluded' depends on axioms: [propext, Quot.sound]

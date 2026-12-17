@@ -1,0 +1,46 @@
+{
+  "schema": "reader-checksums-v1",
+  "note": "Digests printed in the paper or companion dossier identify the audited source files as of that document's build. Each entry maps a shipped file to its pre-export `source_sha256` and exact shipped `reader_sha256`; `dossier_sha256`, when present, is the digest the dossier printed for a Lean file whose comments changed afterwards with its code unchanged. `dossier_code_sha256` uses the same normalized Lean code SHA-256 as `receipt.json` `per_file_code_signatures[path].code_sha256`: strip `--` line comments and nested `/- ... -/` block comments (replacing same-line block comments with spaces to preserve column layout, while keeping strings, raw/interpolated strings, char literals, and guillemet identifiers verbatim), strip trailing ASCII spaces and `\\r` from each line, drop empty lines, join the remaining lines with `\\n`, and take UTF-8 SHA-256 (files containing `#guard_msgs` or isolated `\\r` are hashed byte-exact). `dossier_doc_slots`, when present, records the same doc-comment slot list (`[code_line_index, line_has_code, \"mod_doc\" | \"decl_doc\"]`) as `per_file_code_signatures[path].doc_slots`. When only comments changed, the dossier-era `dossier_code_sha256` equals the shipped `per_file_code_signatures[path].code_sha256`.",
+  "files": [
+    {
+      "path": "DiameterOfTheTwoColorNecklaceSwapGraph/fidelity-packet.json",
+      "source_sha256": "38a6945a8f0d7f54376722cab8d09fecbd9649b2d3b866406e415662b7148393",
+      "source_lines": 67,
+      "reader_sha256": "5b49b37998648bf1b1bb4663d067256a9c2d3b777766ceacd1c5a0218ab95012",
+      "reader_lines": 67,
+      "summary": "standalone reader metadata export"
+    },
+    {
+      "path": "DiameterOfTheTwoColorNecklaceSwapGraph/fidelity.json",
+      "source_sha256": "c3b4247d457ecee3525edf29e87f600d6870b4466c6e1da3775e3a19cca09fe5",
+      "source_lines": 59,
+      "reader_sha256": "7a2fc70a9448080f0d94cab10191e63b27496b90645ed9b9265e75f28bb7235c",
+      "reader_lines": 41,
+      "summary": "standalone reader metadata export; reader prose normalized"
+    },
+    {
+      "path": "DiameterOfTheTwoColorNecklaceSwapGraph/receipt.json",
+      "source_sha256": "6d4e321a7b985a97ec110b722efaf1327735f450f5e71436e86589ee89366aaa",
+      "source_lines": 963,
+      "reader_sha256": "325f89108407fa64f11a9dc84cebce8aa453ed35c9e3da8b7053483a76ccf806",
+      "reader_lines": 923,
+      "summary": "standalone reader metadata export"
+    },
+    {
+      "path": "README.md",
+      "source_sha256": "01e888f3990ece7cf3e408607785736fbf25e5b8739f635a58e34cc10938243c",
+      "source_lines": 31,
+      "reader_sha256": "8d72264b330e99727152e8301101f2aeddf75d045414cddb9b7200b43df4a1c4",
+      "reader_lines": 33,
+      "summary": "reader checksum note added"
+    },
+    {
+      "path": "formalization.yaml",
+      "source_sha256": "d5bae3a11d24eef8a68325fcd79204631d7309376cd44c2a40784796e2750943",
+      "source_lines": 163,
+      "reader_sha256": "7ef3afe4e9705076fcc531ddf64be8719de4e064061a4360ad43a432a165f8fc",
+      "reader_lines": 161,
+      "summary": "standalone reader metadata export"
+    }
+  ]
+}
