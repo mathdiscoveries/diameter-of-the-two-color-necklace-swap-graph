@@ -92,7 +92,7 @@ sources:
     location: "Algorithmica 69 (2014), 294–314"
     relationship: background
     author_endorsement: not-contacted
-    note: "Background source that poses the problem or supplies definitions used in this formalization (distinct from the companion paper presenting the proof). Necklace alignment problems under rotation and cyclic distances."
+    note: "Background source on circular necklace alignment algorithms under rotation and cyclic distances; it studies subquadratic pairwise alignment rather than the swap-graph diameter problem, and the Lean definitions are not taken from it."
   - title: "Token graphs"
     authors:
       - "R. Fabila-Monroy"
