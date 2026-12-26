@@ -1,0 +1,322 @@
+{
+  "checks": [
+    {
+      "detail": "",
+      "name": "bfs_matches_burnside_contents",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "bfs_matches_burnside_vertices",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "bfs_matches_burnside_pairs",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "bfs_matches_burnside_even_contents",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "bfs_matches_burnside_even_pairs",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "partner_holds_all_96",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "box_g56_vertices_burnside",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "box_g56_ecc_equals_formula",
+      "ok": true
+    }
+  ],
+  "input_params": [
+    {
+      "key": "bfs18_max_beads",
+      "note": "input_param: exhaustive BFS bead limit",
+      "raw": "18"
+    },
+    {
+      "key": "box_s",
+      "note": "input_param: box black bead count",
+      "raw": "5"
+    },
+    {
+      "key": "box_t",
+      "note": "input_param: box white bead count",
+      "raw": "6"
+    },
+    {
+      "key": "ex_rad_s",
+      "note": "input_param: radius counterexample black beads",
+      "raw": "11"
+    },
+    {
+      "key": "ex_rad_t",
+      "note": "input_param: radius counterexample white beads",
+      "raw": "15"
+    },
+    {
+      "key": "partner96_max_beads",
+      "note": "input_param: partner check bead limit",
+      "raw": "96"
+    },
+    {
+      "key": "rec28_max_beads",
+      "note": "input_param: archived root-BFS bead limit",
+      "raw": "28"
+    },
+    {
+      "key": "rec400_max_beads",
+      "note": "input_param: archived partner-cost bead limit",
+      "raw": "400"
+    },
+    {
+      "key": "table_max_st",
+      "note": "input_param: table row and column size",
+      "raw": "8"
+    }
+  ],
+  "schema": "paper-numbers-v1",
+  "tables": {
+    "diameter_table": "$s=1$ & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 \\\\\n$s=2$ & 0 & 1 & 1 & 2 & 2 & 3 & 3 & 4 \\\\\n$s=3$ & 0 & 1 & 2 & 2 & 3 & 4 & 4 & 5 \\\\\n$s=4$ & 0 & 2 & 2 & 4 & 4 & 6 & 6 & 8 \\\\\n$s=5$ & 0 & 2 & 3 & 4 & 6 & 7 & 8 & 9 \\\\\n$s=6$ & 0 & 3 & 4 & 6 & 7 & 9 & 10 & 12 \\\\\n$s=7$ & 0 & 3 & 4 & 6 & 8 & 10 & 12 & 13 \\\\\n$s=8$ & 0 & 4 & 5 & 8 & 9 & 12 & 13 & 16 \\\\"
+  },
+  "values": {
+    "bfs18_contents": {
+      "auxiliary": false,
+      "key": "bfs18_contents",
+      "note": "",
+      "ratio": null,
+      "raw": "153",
+      "tex": "153",
+      "word": "one hundred fifty-three"
+    },
+    "bfs18_even_contents": {
+      "auxiliary": false,
+      "key": "bfs18_even_contents",
+      "note": "",
+      "ratio": null,
+      "raw": "36",
+      "tex": "36",
+      "word": "thirty-six"
+    },
+    "bfs18_even_pairs": {
+      "auxiliary": false,
+      "key": "bfs18_even_pairs",
+      "note": "",
+      "ratio": null,
+      "raw": "15409354",
+      "tex": "15{,}409{,}354",
+      "word": null
+    },
+    "bfs18_max_beads": {
+      "auxiliary": false,
+      "key": "bfs18_max_beads",
+      "note": "input_param: exhaustive BFS bead limit",
+      "ratio": null,
+      "raw": "18",
+      "tex": "18",
+      "word": "eighteen"
+    },
+    "bfs18_odd_contents": {
+      "auxiliary": false,
+      "key": "bfs18_odd_contents",
+      "note": "",
+      "ratio": null,
+      "raw": "117",
+      "tex": "117",
+      "word": "one hundred seventeen"
+    },
+    "bfs18_ordered_pairs": {
+      "auxiliary": false,
+      "key": "bfs18_ordered_pairs",
+      "note": "",
+      "ratio": null,
+      "raw": "39552015",
+      "tex": "39{,}552{,}015",
+      "word": null
+    },
+    "bfs18_vertices": {
+      "auxiliary": false,
+      "key": "bfs18_vertices",
+      "note": "",
+      "ratio": null,
+      "raw": "31201",
+      "tex": "31{,}201",
+      "word": "thirty-one thousand two hundred one"
+    },
+    "box_diameter": {
+      "auxiliary": false,
+      "key": "box_diameter",
+      "note": "",
+      "ratio": null,
+      "raw": "7",
+      "tex": "7",
+      "word": "seven"
+    },
+    "box_s": {
+      "auxiliary": false,
+      "key": "box_s",
+      "note": "input_param: box black bead count",
+      "ratio": null,
+      "raw": "5",
+      "tex": "5",
+      "word": "five"
+    },
+    "box_t": {
+      "auxiliary": false,
+      "key": "box_t",
+      "note": "input_param: box white bead count",
+      "ratio": null,
+      "raw": "6",
+      "tex": "6",
+      "word": "six"
+    },
+    "box_vertices": {
+      "auxiliary": false,
+      "key": "box_vertices",
+      "note": "",
+      "ratio": null,
+      "raw": "42",
+      "tex": "42",
+      "word": "forty-two"
+    },
+    "ex_rad_diam": {
+      "auxiliary": false,
+      "key": "ex_rad_diam",
+      "note": "",
+      "ratio": null,
+      "raw": "40",
+      "tex": "40",
+      "word": "forty"
+    },
+    "ex_rad_half_ceil": {
+      "auxiliary": false,
+      "key": "ex_rad_half_ceil",
+      "note": "",
+      "ratio": null,
+      "raw": "20",
+      "tex": "20",
+      "word": "twenty"
+    },
+    "ex_rad_s": {
+      "auxiliary": false,
+      "key": "ex_rad_s",
+      "note": "input_param: radius counterexample black beads",
+      "ratio": null,
+      "raw": "11",
+      "tex": "11",
+      "word": "eleven"
+    },
+    "ex_rad_t": {
+      "auxiliary": false,
+      "key": "ex_rad_t",
+      "note": "input_param: radius counterexample white beads",
+      "ratio": null,
+      "raw": "15",
+      "tex": "15",
+      "word": "fifteen"
+    },
+    "ex_rad_total_beads": {
+      "auxiliary": false,
+      "key": "ex_rad_total_beads",
+      "note": "",
+      "ratio": null,
+      "raw": "26",
+      "tex": "26",
+      "word": "twenty-six"
+    },
+    "ex_rad_vertices": {
+      "auxiliary": false,
+      "key": "ex_rad_vertices",
+      "note": "",
+      "ratio": null,
+      "raw": "297160",
+      "tex": "297{,}160",
+      "word": "two hundred ninety-seven thousand one hundred sixty"
+    },
+    "partner96_contents": {
+      "auxiliary": false,
+      "key": "partner96_contents",
+      "note": "",
+      "ratio": null,
+      "raw": "4560",
+      "tex": "4560",
+      "word": "four thousand five hundred sixty"
+    },
+    "partner96_max_beads": {
+      "auxiliary": false,
+      "key": "partner96_max_beads",
+      "note": "input_param: partner check bead limit",
+      "ratio": null,
+      "raw": "96",
+      "tex": "96",
+      "word": "ninety-six"
+    },
+    "rec28_contents": {
+      "auxiliary": false,
+      "key": "rec28_contents",
+      "note": "",
+      "ratio": null,
+      "raw": "378",
+      "tex": "378",
+      "word": "three hundred seventy-eight"
+    },
+    "rec28_max_beads": {
+      "auxiliary": false,
+      "key": "rec28_max_beads",
+      "note": "input_param: archived root-BFS bead limit",
+      "ratio": null,
+      "raw": "28",
+      "tex": "28",
+      "word": "twenty-eight"
+    },
+    "rec28_vertices": {
+      "auxiliary": false,
+      "key": "rec28_vertices",
+      "note": "",
+      "ratio": null,
+      "raw": "19948127",
+      "tex": "19{,}948{,}127",
+      "word": null
+    },
+    "rec400_contents": {
+      "auxiliary": false,
+      "key": "rec400_contents",
+      "note": "",
+      "ratio": null,
+      "raw": "79800",
+      "tex": "79{,}800",
+      "word": "seventy-nine thousand eight hundred"
+    },
+    "rec400_max_beads": {
+      "auxiliary": false,
+      "key": "rec400_max_beads",
+      "note": "input_param: archived partner-cost bead limit",
+      "ratio": null,
+      "raw": "400",
+      "tex": "400",
+      "word": "four hundred"
+    },
+    "table_max_st": {
+      "auxiliary": false,
+      "key": "table_max_st",
+      "note": "input_param: table row and column size",
+      "ratio": null,
+      "raw": "8",
+      "tex": "8",
+      "word": "eight"
+    }
+  }
+}
