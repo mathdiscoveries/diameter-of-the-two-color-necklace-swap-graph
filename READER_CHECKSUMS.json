@@ -1,14 +1,22 @@
 {
   "schema": "reader-checksums-v1",
-  "note": "Digests printed in the paper or companion dossier identify the audited source files as of that document's build. Each entry maps a shipped file to its pre-export `source_sha256` and exact shipped `reader_sha256`; `dossier_sha256`, when present, is the digest the dossier printed for a Lean file whose comments changed afterwards with its code unchanged. `dossier_code_sha256` uses the same normalized Lean code SHA-256 as `receipt.json` `per_file_code_signatures[path].code_sha256`: strip `--` line comments and nested `/- ... -/` block comments (replacing same-line block comments with spaces to preserve column layout, while keeping strings, raw/interpolated strings, char literals, and guillemet identifiers verbatim), strip trailing ASCII spaces and `\\r` from each line, drop empty lines, join the remaining lines with `\\n`, and take UTF-8 SHA-256 (files containing `#guard_msgs` or isolated `\\r` are hashed byte-exact). `dossier_doc_slots`, when present, records the same doc-comment slot list (`[code_line_index, line_has_code, \"mod_doc\" | \"decl_doc\"]`) as `per_file_code_signatures[path].doc_slots`. When only comments changed, `dossier_code_sha256` equals the normalized Lean code SHA-256 of the shipped file under the rule above, and matches `receipt.json` `per_file_code_signatures[path].code_sha256` for audited proof-library files listed in that map (specification files such as `Challenge.lean` are not listed in `per_file_code_signatures` and are verified directly by normalizing the shipped file). In verification receipts and fidelity manifests, `sources_sha256` hashes the shipped `.lean` source files, whereas `source_doc_sha256` (when present) hashes the shipped `source_doc` file itself.",
+  "note": "Each entry maps a shipped file to its pre-export `source_sha256` and exact shipped `reader_sha256`. `dossier_sha256`, when present, is the digest that the audit recorded for a Lean file whose comments changed afterwards with its code unchanged; `dossier_code_sha256` and `dossier_doc_slots` record its Lean code as `per_file_code_signatures` in `receipt.json` does.",
   "files": [
+    {
+      "path": ".zenodo.json",
+      "source_sha256": "f0e1520b7096c531c2e358703abc744dd2ce8c6df6e587abde13bcfbf1cce097",
+      "source_lines": 71,
+      "reader_sha256": "056f0392cd7970771b40ba39d8c832b34ed33d4ba93fd86863ad62d6fc2c5212",
+      "reader_lines": 96,
+      "summary": "standalone reader metadata export"
+    },
     {
       "path": "DiameterOfTheTwoColorNecklaceSwapGraph/fidelity-packet.json",
       "source_sha256": "38a6945a8f0d7f54376722cab8d09fecbd9649b2d3b866406e415662b7148393",
       "source_lines": 67,
       "reader_sha256": "5b49b37998648bf1b1bb4663d067256a9c2d3b777766ceacd1c5a0218ab95012",
       "reader_lines": 67,
-      "summary": "standalone reader metadata export"
+      "summary": "reader prose normalized"
     },
     {
       "path": "DiameterOfTheTwoColorNecklaceSwapGraph/fidelity.json",
@@ -28,17 +36,17 @@
     },
     {
       "path": "README.md",
-      "source_sha256": "01e888f3990ece7cf3e408607785736fbf25e5b8739f635a58e34cc10938243c",
-      "source_lines": 31,
-      "reader_sha256": "477235ae5af92e37abeee2c8771d6e021d7166ee8695221e3fa6e0a975e3bdfc",
+      "source_sha256": "d4f20eca269bffb2bec2d95328429ad3c5c609b76f172a394ee0729f5debe594",
+      "source_lines": 43,
+      "reader_sha256": "9842c671ed908d5bd5b8fbf9bc8de0fcf9c1295bb070109fc8d1a75325038a17",
       "reader_lines": 45,
       "summary": "reader checksum note added"
     },
     {
       "path": "formalization.yaml",
-      "source_sha256": "80ecf9adef1655a5cc2727ea29c5e1a391d36f007214fbe5a06de26c50e05e1d",
-      "source_lines": 163,
-      "reader_sha256": "b880de23e1306d40b43604d6080f3dd31864e033d263acaa0ff0ec4a27383306",
+      "source_sha256": "e2d79187ef55337759f9ad3731b12dab553555c60521bb377024fb262185197b",
+      "source_lines": 289,
+      "reader_sha256": "6fdf1c22b0bfa0bfacd532445af6c71649def4c147e6df1f486241fc8abeff1e",
       "reader_lines": 287,
       "summary": "standalone reader metadata export"
     }
