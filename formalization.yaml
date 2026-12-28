@@ -119,6 +119,132 @@ sources:
     relationship: background
     author_endorsement: not-contacted
     note: "Background source whose rotational-orbit base graph of the 2-token graph of a cycle yields the s = 2 or t = 2 specialization."
+  - title: "A tight upper bound on the number of cyclically adjacent transpositions to sort a permutation"
+    authors:
+      - "Anke van Zuylen"
+      - "James Bieron"
+      - "Frans Schalekamp"
+      - "Gexin Yu"
+    id: "https://doi.org/10.1016/j.ipl.2016.06.006"
+    type: paper
+    location: "Inform. Process. Lett. 116 (2016), 718-722; arXiv:1402.4867"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background source on a neighbouring question: Theorem 1 bounds the number of cyclically adjacent transpositions that sort a permutation of n labels."
+  - title: "Flip Graphs, Yoke Graphs and Diameter"
+    authors:
+      - "Roy H. Jennings"
+    id: "arXiv:1802.00869"
+    type: paper
+    location: "https://arxiv.org/abs/1802.00869"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background prior-work reference surfaced in litsearch."
+  - title: "On the connectivity and diameter of Token graphs from a vertex induced sub-graph perspective"
+    authors:
+      - "Jens Walter Fischer"
+    id: "arXiv:2212.14634"
+    type: paper
+    location: "https://arxiv.org/abs/2212.14634"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background prior-work reference surfaced in litsearch."
+  - title: "Structural and Combinatorial Properties of 2-swap Word Permutation Graphs"
+    authors:
+      - "Duncan Adamson"
+      - "Nathan Flaherty"
+      - "Igor Potapov"
+      - "Paul G. Spirakis"
+    id: "arXiv:2307.01648"
+    type: paper
+    location: "https://arxiv.org/abs/2307.01648"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background prior-work reference surfaced in litsearch."
+  - title: "Circular sorting"
+    authors:
+      - "Ron M. Adin"
+      - "Noga Alon"
+      - "Yuval Roichman"
+    id: "https://arxiv.org/abs/2502.14398"
+    type: paper
+    location: "arXiv:2502.14398v2 (2025)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background source on a neighbouring question: Theorem 1.1 gives the diameter of the adjacent-swap graph of cyclic permutations, the labeled analogue of the two-color necklace swap graph."
+  - title: "Conjugating full cycles by adjacent transpositions: diameter and sorting time"
+    authors:
+      - "Ron M. Adin"
+      - "Eli Bagno"
+      - "Yuval Roichman"
+    id: "arXiv:2601.12597"
+    type: paper
+    location: "https://arxiv.org/abs/2601.12597"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background prior-work reference surfaced in litsearch."
+  - title: "On generalized $k$-token graphs with distinguishable tokens and a maximum capacity of $s$ tokens per vertex"
+    authors:
+      - "Yiting Cai"
+      - "Cristina Dalfó"
+      - "Blas Fernández"
+      - "Miquel Àngel Fiol"
+    id: "arXiv:2611.06275"
+    type: paper
+    location: "https://arxiv.org/abs/2611.06275"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background prior-work reference surfaced in litsearch."
+  - title: "On generalized token graphs with tokens of different colors"
+    authors:
+      - "Cristina Dalfó"
+      - "Blas Fernández"
+      - "Miquel Àngel Fiol"
+      - "Mónica A. Reyes"
+    id: "arXiv:2611.08186"
+    type: paper
+    location: "https://arxiv.org/abs/2611.08186"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background prior-work reference surfaced in litsearch."
+  - title: "Crossing Numbers of Graphs with Rotation Systems"
+    authors:
+      - "Michael J. Pelsmajer"
+      - "Marcus Schaefer"
+      - "Daniel Štefankovič"
+    id: "doi:10.1007/s00453-009-9343-y"
+    type: paper
+    location: "https://doi.org/10.1007/s00453-009-9343-y"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background prior-work reference surfaced in litsearch."
+  - title: "Computational geometric aspects of rhythm, melody, and voice-leading"
+    authors:
+      - "Godfried Toussaint"
+    id: "doi:10.1016/j.comgeo.2007.01.003"
+    type: paper
+    location: "https://doi.org/10.1016/j.comgeo.2007.01.003"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background prior-work reference surfaced in litsearch."
+  - title: "Voice Leading in Set-Class Space"
+    authors:
+      - "Joseph N. Straus"
+    id: "doi:10.1215/00222909-2007-002"
+    type: paper
+    location: "https://doi.org/10.1215/00222909-2007-002"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background prior-work reference surfaced in litsearch."
+  - title: "Uniformity, Balance, and Smoothness in Atonal Voice Leading"
+    authors:
+      - "J. N. Straus"
+    id: "doi:10.1525/mts.2003.25.2.305"
+    type: paper
+    location: "https://doi.org/10.1525/mts.2003.25.2.305"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background prior-work reference surfaced in litsearch."
 
 related_formalizations: []
 
