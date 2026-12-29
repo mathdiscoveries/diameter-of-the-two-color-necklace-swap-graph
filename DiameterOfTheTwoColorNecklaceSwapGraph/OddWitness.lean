@@ -8,7 +8,7 @@ module
 public import DiameterOfTheTwoColorNecklaceSwapGraph.CycleCost
 public import Mathlib.Algebra.Ring.Parity
 
-/-! Diametral partners on an odd cycle, built from pairs a half-turn apart. -/
+/-! Diametral partners on an odd cycle, built from pairs a steps apart on 2a+1 sites. -/
 
 @[expose] public section
 
@@ -81,7 +81,8 @@ private theorem odd_even_witness (a h : ℕ) :
   omega
 
 /-- With an odd number of sites, an even load, or a load at least the number
-of sites, admits a placement meeting the rotation-average bound at every shift. -/
+of sites, admits a placement whose cost at every shift is at least the floor of
+the rotation average. -/
 theorem odd_cycle_witness (s t : ℕ) [NeZero s] (hs : Odd s)
     (ht : Even t ∨ s ≤ t) :
     ∃ y : Fin t → ZMod s, ∀ r : ZMod s,

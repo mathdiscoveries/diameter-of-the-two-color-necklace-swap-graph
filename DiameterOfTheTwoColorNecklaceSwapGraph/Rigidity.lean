@@ -12,7 +12,8 @@ public import Mathlib.Logic.Equiv.Basic
 public import Mathlib.Tactic.Abel
 public import Mathlib.Tactic.Push
 
-/-! Equality across matchings forces one endpoint to have a single occupied gap. -/
+/-! On a cycle of positive size, if the cost at each relative rotation is independent
+of the matching, at least one of the two placements is constant. -/
 
 set_option autoImplicit false
 @[expose] public section
@@ -69,7 +70,7 @@ private theorem two_term_cancel {t : ℕ} {f g : Fin t → ℕ} {i j : Fin t} (h
   change g i + ∑ k ∈ u, g k = _ at hg
   omega
 
-/-- If every matching at each fixed rotation costs the same, one vector is a single pile. -/
+/-- The rigidity step in the classification of diametral pairs for two even counts. -/
 theorem matching_rigidity {s t : ℕ} [NeZero s] (x y : Fin t → ZMod s)
     (he : ∀ (σ : Equiv.Perm (Fin t)) (r : ZMod s),
       ∑ i, cycleCost (y (σ i) + r - x i) = ∑ i, cycleCost (y i + r - x i)) :

@@ -67,11 +67,6 @@
       "resource_type": "publication-preprint"
     },
     {
-      "identifier": "https://doi.org/10.1016/j.ipl.2016.06.006",
-      "relation": "references",
-      "resource_type": "publication-article"
-    },
-    {
       "identifier": "https://doi.org/10.1007/s00453-009-9343-y",
       "relation": "references",
       "resource_type": "publication-article"
@@ -82,12 +77,52 @@
       "resource_type": "publication-article"
     },
     {
+      "identifier": "https://doi.org/10.1016/j.ipl.2016.06.006",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
       "identifier": "https://doi.org/10.1215/00222909-2007-002",
       "relation": "references",
       "resource_type": "publication-article"
     },
     {
       "identifier": "https://doi.org/10.1525/mts.2003.25.2.305",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1016/S0012-365X(99)00348-9",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1007/978-3-540-69733-6_30",
+      "relation": "references",
+      "resource_type": "publication-conferencepaper"
+    },
+    {
+      "identifier": "https://doi.org/10.1007/978-3-662-44342-2_11",
+      "relation": "references",
+      "resource_type": "publication-section"
+    },
+    {
+      "identifier": "https://doi.org/10.1145/3653295",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1007/s11081-021-09685-1",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.82308/5120",
+      "relation": "references",
+      "resource_type": "publication-thesis"
+    },
+    {
+      "identifier": "https://doi.org/10.1038/srep25621",
       "relation": "references",
       "resource_type": "publication-article"
     }

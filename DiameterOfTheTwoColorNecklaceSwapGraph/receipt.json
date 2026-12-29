@@ -134,6 +134,7 @@
       "DiameterOfTheTwoColorNecklaceSwapGraph.walk_lifts_with_cost": "∀ {s t : Nat} [inst : NeZero s] {V : Type u_1} (G : SimpleGraph V) (encode : (Fin t → ZMod s) → V),   (∀ (x : Fin t → ZMod s) (v : V),       G.Adj (encode x) v →         Exists fun y => And (DiameterOfTheTwoColorNecklaceSwapGraph.ParticleStep x y) (Eq (encode y) v)) →     ∀ {u v : V} (w : G.Walk u v) (x : Fin t → ZMod s),       Eq (encode x) u →         Exists fun y =>           And (Eq (encode y) v) (instLENat.le (DiameterOfTheTwoColorNecklaceSwapGraph.labelledCost x y) w.length)",
       "DiameterOfTheTwoColorNecklaceSwapGraph.wrong_content_excluded": "Not   (Exists fun x =>     Eq x.val       (Cycle.ofList         (List.cons Bool.false           (List.cons Bool.false (List.cons Bool.true (List.cons Bool.true (List.cons Bool.true List.nil)))))))"
     },
+    "verify_axiom_queries_count": 92,
     "trusted_definition_surface": [
       "DiameterOfTheTwoColorNecklaceSwapGraph.FixedContentNecklace (DiameterOfTheTwoColorNecklaceSwapGraph.Definitions)",
       "DiameterOfTheTwoColorNecklaceSwapGraph.ParticleStep (DiameterOfTheTwoColorNecklaceSwapGraph.Transport)",
@@ -166,6 +167,9 @@
     ],
     "custom_definition_count": 28,
     "spec_comparator_checked": 7,
+    "spec_comparator_theorems_checked": 3,
+    "spec_comparator_definitions_checked": 4,
+    "spec_helpers_compared": [],
     "spec_mismatches": []
   },
   "kernel_fidelity": {
@@ -187,6 +191,11 @@
       "DiameterOfTheTwoColorNecklaceSwapGraph.two_run_attains_diameter": 4,
       "DiameterOfTheTwoColorNecklaceSwapGraph.even_diametral_pairs": 8
     },
+    "witness_coverage": {
+      "DiameterOfTheTwoColorNecklaceSwapGraph.necklace_swap_diameter": "required",
+      "DiameterOfTheTwoColorNecklaceSwapGraph.two_run_attains_diameter": "required",
+      "DiameterOfTheTwoColorNecklaceSwapGraph.even_diametral_pairs": "required"
+    },
     "nonvacuity": {
       "DiameterOfTheTwoColorNecklaceSwapGraph.necklace_swap_diameter": "∃ (s : ℕ) (t : ℕ) (_ : 0 < s) (_ : 0 < t), True",
       "DiameterOfTheTwoColorNecklaceSwapGraph.two_run_attains_diameter": "∃ (s : ℕ) (t : ℕ) (_ : 0 < s) (_ : 0 < t), True",
@@ -206,6 +215,12 @@
       ]
     },
     "surface": [
+      "DiameterOfTheTwoColorNecklaceSwapGraph.necklaceSwapGraph",
+      "DiameterOfTheTwoColorNecklaceSwapGraph.FixedContentNecklace",
+      "DiameterOfTheTwoColorNecklaceSwapGraph.twoRunCycle",
+      "DiameterOfTheTwoColorNecklaceSwapGraph.hasRepeatedHalf"
+    ],
+    "domain_model_surface": [
       "DiameterOfTheTwoColorNecklaceSwapGraph.necklaceSwapGraph",
       "DiameterOfTheTwoColorNecklaceSwapGraph.FixedContentNecklace",
       "DiameterOfTheTwoColorNecklaceSwapGraph.twoRunCycle",
@@ -383,13 +398,27 @@
         "name": "DiameterOfTheTwoColorNecklaceSwapGraph.swap_has_no_self_edge",
         "statement": "∀ (s t : ℕ) (x : DiameterOfTheTwoColorNecklaceSwapGraph.FixedContentNecklace s t), ¬(DiameterOfTheTwoColorNecklaceSwapGraph.necklaceSwapGraph s t).Adj x x"
       }
-    ]
+    ],
+    "definition_tests": {
+      "affirmative": [
+        "DiameterOfTheTwoColorNecklaceSwapGraph.alternating_has_repeated_half",
+        "DiameterOfTheTwoColorNecklaceSwapGraph.swap_between_distinct_necklaces",
+        "DiameterOfTheTwoColorNecklaceSwapGraph.two_run_has_prescribed_content"
+      ],
+      "negative": [
+        "DiameterOfTheTwoColorNecklaceSwapGraph.block_cannot_alternate_in_one_swap",
+        "DiameterOfTheTwoColorNecklaceSwapGraph.swap_has_no_self_edge",
+        "DiameterOfTheTwoColorNecklaceSwapGraph.two_run_differs_from_alternating",
+        "DiameterOfTheTwoColorNecklaceSwapGraph.two_run_lacks_repeated_half",
+        "DiameterOfTheTwoColorNecklaceSwapGraph.wrong_content_excluded"
+      ]
+    }
   },
   "target": "DiameterOfTheTwoColorNecklaceSwapGraph",
   "spec_file": "Challenge.lean",
   "sanity_file": "DiameterOfTheTwoColorNecklaceSwapGraph/Sanity.lean",
   "source_files": 19,
-  "sources_sha256": "0b1453a4f3406704a788746db260725a4553e0e41b33cbb3c4fdaec4fca8cb6c",
+  "sources_sha256": "36a3b2e99a7f219f5920cc4457a9242bc6929b06c832b8e74265f11804f5c176",
   "per_file_sha256": {
     "DiameterOfTheTwoColorNecklaceSwapGraph.lean": "60ea227ce1831ce6cd1584b87b1d91cac92f3d9e7e406b2366e9f7ead91a4257",
     "DiameterOfTheTwoColorNecklaceSwapGraph/Average.lean": "2c92b0b9979866fd8b56f0caec41481ac19d83a50cb68a36b0d80d9fafa33576",
@@ -400,12 +429,12 @@
     "DiameterOfTheTwoColorNecklaceSwapGraph/CycleCost.lean": "5eedae62a475dc9c34911c91e05b0de8ef6eae2e14a1a4fc6dae4f66c1e705db",
     "DiameterOfTheTwoColorNecklaceSwapGraph/Definitions.lean": "d6ec51a636c24a79033c734ad851d8b64e3aae7ae30bf54c3237b13e13f8ae42",
     "DiameterOfTheTwoColorNecklaceSwapGraph/EvenEndpoints.lean": "b49285f6c3744be5bac07ba7ef94398dd610b0c4edbcc388b47c1e0527b8fe8b",
-    "DiameterOfTheTwoColorNecklaceSwapGraph/GapMove.lean": "babc679be550215d04741b5dd233dc1b54027b7759e1f55a9a1daf6f9e97c596",
+    "DiameterOfTheTwoColorNecklaceSwapGraph/GapMove.lean": "efb26102df8964111124d9496da5e1506da4298ed8e6343c05bd5b9ef0d9c9ca",
     "DiameterOfTheTwoColorNecklaceSwapGraph/GapWords.lean": "76c1045c2765efaba669832fb36ab9185368edd6ea3fd59def7c006fcbb4e15f",
-    "DiameterOfTheTwoColorNecklaceSwapGraph/OddWitness.lean": "c1887fb346ae6cd098942f9fca8c7ece817320b9002e1648d707f3b303fc2574",
+    "DiameterOfTheTwoColorNecklaceSwapGraph/OddWitness.lean": "46a8a912b1c6787c1685605a495c0af829a74ac1d113e1ed5f8c57e632b51c56",
     "DiameterOfTheTwoColorNecklaceSwapGraph/OneBead.lean": "8d3b4bb50991fb5a25685c17feb9e8c1933525fb7772a24d81b82c031a290ac5",
     "DiameterOfTheTwoColorNecklaceSwapGraph/Potential.lean": "e5f04b968295cdde3d00877aba9ab3b754fb809e45b74f641827757d8dbe1bd9",
-    "DiameterOfTheTwoColorNecklaceSwapGraph/Rigidity.lean": "c7ae70eab631e8e1ab5b8816de0d0c320b5c1dbcbb77238c05f9ca052a2570e1",
+    "DiameterOfTheTwoColorNecklaceSwapGraph/Rigidity.lean": "6925f69b1e3ed5e4aff5e0eddc87982bd9855b8c9daa9f576977ddc9bb510621",
     "DiameterOfTheTwoColorNecklaceSwapGraph/Sanity.lean": "2030fab9281950306b5bda0f7318913d77aea21a98a54c7fa2733d013633e8af",
     "DiameterOfTheTwoColorNecklaceSwapGraph/Transport.lean": "b851b6ef929455a8a7627405dd7e91fb59ff4b2b5b5975de57e7f72f516c5205",
     "DiameterOfTheTwoColorNecklaceSwapGraph/Verify.lean": "958ab922437de8cad70803b0439685c78533e89c103c6bbfe89435837f069902",
@@ -422,11 +451,11 @@
     "DiameterOfTheTwoColorNecklaceSwapGraph/CycleCost.lean": "5eedae62a475dc9c34911c91e05b0de8ef6eae2e14a1a4fc6dae4f66c1e705db",
     "DiameterOfTheTwoColorNecklaceSwapGraph/Definitions.lean": "d6ec51a636c24a79033c734ad851d8b64e3aae7ae30bf54c3237b13e13f8ae42",
     "DiameterOfTheTwoColorNecklaceSwapGraph/EvenEndpoints.lean": "b49285f6c3744be5bac07ba7ef94398dd610b0c4edbcc388b47c1e0527b8fe8b",
-    "DiameterOfTheTwoColorNecklaceSwapGraph/GapMove.lean": "babc679be550215d04741b5dd233dc1b54027b7759e1f55a9a1daf6f9e97c596",
+    "DiameterOfTheTwoColorNecklaceSwapGraph/GapMove.lean": "efb26102df8964111124d9496da5e1506da4298ed8e6343c05bd5b9ef0d9c9ca",
     "DiameterOfTheTwoColorNecklaceSwapGraph/GapWords.lean": "76c1045c2765efaba669832fb36ab9185368edd6ea3fd59def7c006fcbb4e15f",
-    "DiameterOfTheTwoColorNecklaceSwapGraph/OddWitness.lean": "c1887fb346ae6cd098942f9fca8c7ece817320b9002e1648d707f3b303fc2574",
+    "DiameterOfTheTwoColorNecklaceSwapGraph/OddWitness.lean": "46a8a912b1c6787c1685605a495c0af829a74ac1d113e1ed5f8c57e632b51c56",
     "DiameterOfTheTwoColorNecklaceSwapGraph/Potential.lean": "e5f04b968295cdde3d00877aba9ab3b754fb809e45b74f641827757d8dbe1bd9",
-    "DiameterOfTheTwoColorNecklaceSwapGraph/Rigidity.lean": "c7ae70eab631e8e1ab5b8816de0d0c320b5c1dbcbb77238c05f9ca052a2570e1",
+    "DiameterOfTheTwoColorNecklaceSwapGraph/Rigidity.lean": "6925f69b1e3ed5e4aff5e0eddc87982bd9855b8c9daa9f576977ddc9bb510621",
     "DiameterOfTheTwoColorNecklaceSwapGraph/Sanity.lean": "2030fab9281950306b5bda0f7318913d77aea21a98a54c7fa2733d013633e8af",
     "DiameterOfTheTwoColorNecklaceSwapGraph/Transport.lean": "b851b6ef929455a8a7627405dd7e91fb59ff4b2b5b5975de57e7f72f516c5205",
     "DiameterOfTheTwoColorNecklaceSwapGraph/WordExtremes.lean": "78ea06193d9271ec7638a0a9a23988179e37503156e70c6dbc28772f4e102a54",
@@ -902,22 +931,22 @@
     "file": "Sanity.lean",
     "spec_file": "Challenge.lean",
     "theorems": [
-      "DiameterOfTheTwoColorNecklaceSwapGraph.necklace_swap_diameter_nonvacuous",
+      "DiameterOfTheTwoColorNecklaceSwapGraph.block_cannot_alternate_in_one_swap",
+      "DiameterOfTheTwoColorNecklaceSwapGraph.wrong_content_excluded",
+      "DiameterOfTheTwoColorNecklaceSwapGraph.two_run_lacks_repeated_half",
+      "DiameterOfTheTwoColorNecklaceSwapGraph.two_run_differs_from_alternating",
       "DiameterOfTheTwoColorNecklaceSwapGraph.two_run_attains_diameter_nonvacuous",
       "DiameterOfTheTwoColorNecklaceSwapGraph.even_diametral_pairs_nonvacuous",
-      "DiameterOfTheTwoColorNecklaceSwapGraph.two_run_has_prescribed_content",
-      "DiameterOfTheTwoColorNecklaceSwapGraph.wrong_content_excluded",
-      "DiameterOfTheTwoColorNecklaceSwapGraph.two_run_differs_from_alternating",
-      "DiameterOfTheTwoColorNecklaceSwapGraph.alternating_has_repeated_half",
-      "DiameterOfTheTwoColorNecklaceSwapGraph.two_run_lacks_repeated_half",
       "DiameterOfTheTwoColorNecklaceSwapGraph.reflection_can_change_a_necklace",
+      "DiameterOfTheTwoColorNecklaceSwapGraph.necklace_swap_diameter_nonvacuous",
+      "DiameterOfTheTwoColorNecklaceSwapGraph.alternating_has_repeated_half",
+      "DiameterOfTheTwoColorNecklaceSwapGraph.two_run_has_prescribed_content",
       "DiameterOfTheTwoColorNecklaceSwapGraph.swap_between_distinct_necklaces",
-      "DiameterOfTheTwoColorNecklaceSwapGraph.swap_has_no_self_edge",
-      "DiameterOfTheTwoColorNecklaceSwapGraph.block_cannot_alternate_in_one_swap"
+      "DiameterOfTheTwoColorNecklaceSwapGraph.swap_has_no_self_edge"
     ],
     "nonvacuous_witnesses": 3,
     "positive_tests": 3,
-    "negative_tests": 6,
+    "negative_tests": 5,
     "errors": []
   }
 }

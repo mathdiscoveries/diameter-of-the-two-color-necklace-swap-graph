@@ -1,41 +1,56 @@
 {
   "schema_version": 2,
-  "target": "DiameterOfTheTwoColorNecklaceSwapGraph",
-  "sources_sha256": "0b1453a4f3406704a788746db260725a4553e0e41b33cbb3c4fdaec4fca8cb6c",
+  "discipline": "pure-math",
+  "sources_sha256": "36a3b2e99a7f219f5920cc4457a9242bc6929b06c832b8e74265f11804f5c176",
+  "scope": {
+    "axiom_reports": 92,
+    "compared_theorems": 3,
+    "supporting": 89,
+    "note": "DiameterOfTheTwoColorNecklaceSwapGraph/Verify.lean runs #print axioms on 92 declarations: the 3 library theorems that prove the statements compared in Challenge.lean and 89 other declarations. Verify.lean queries no other declaration, and a program wrote these counts from Lean's own list after the audit."
+  },
+  "footgun_signoffs": [
+    {
+      "declaration": "DiameterOfTheTwoColorNecklaceSwapGraph.necklace_swap_diameter",
+      "kind": "division_operator",
+      "justification": "Intended floor division matching the exact formula D(s,t) = min(floor(t * floor(s^2 / 4) / s), floor(s * floor(t^2 / 4) / t)). In Lean 4, `t * (s ^ 2 / 4) / s` parses as `(t * (s ^ 2 / 4)) / s` (and symmetrically for `s * (t ^ 2 / 4) / t`), all operands are natural numbers, and the theorem hypotheses `0 < s` and `0 < t` ensure every divisor (`4`, `s`, `t`) is strictly positive so `Nat.div` matches mathematical floor division with no division-by-zero behavior triggered."
+    }
+  ],
   "claims": [
     {
-      "claim_id": "C1_necklace_swap_diameter",
+      "id": "C1",
+      "is_main": true,
       "informal_statement": "Theorem 1 (Diameter). For all positive integers s and t, G(s, t) is connected and its extended diameter equals D(s, t) = min(floor(t * floor(s^2 / 4) / s), floor(s * floor(t^2 / 4) / t)).",
       "lean_theorem": "DiameterOfTheTwoColorNecklaceSwapGraph.necklace_swap_diameter",
       "lean_statement_sha256": "842762ac4cddd14590a8c8038e08eb067e79d04cda585b53d56997f5c309b20e",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": "DiameterOfTheTwoColorNecklaceSwapGraph.necklace_swap_diameter_nonvacuous"
+      "witness_coverage": "required",
+      "nonvacuous_witness": "DiameterOfTheTwoColorNecklaceSwapGraph.necklace_swap_diameter_nonvacuous",
+      "justification": "Quantifies over all natural numbers s, t with 0 < s and 0 < t on necklaceSwapGraph s t (whose vertices FixedContentNecklace s t are binary cyclic words of s true and t false beads modulo cyclic rotation only, and whose undirected loopless edges swap one cyclically adjacent unlike pair, including across the cut). Equating ediam in ENat to the natural-number cast of min (t * (s ^ 2 / 4) / s) (s * (t ^ 2 / 4) / t) proves both that ediam is finite (excluding top, so every pair of vertices is reachable) and that the diameter equals D(s,t) with exact floor divisions under positive divisors. Since FixedContentNecklace s t is concretely nonempty (containing twoRunCycle s t, also witnessed by two_run_attains_diameter), finiteness of ediam is equivalent to connectedness via SimpleGraph.connected_of_ediam_ne_top."
     },
     {
-      "claim_id": "C2_two_run_attains_diameter",
+      "id": "C2",
+      "is_main": true,
       "informal_statement": "Theorem 2 (Two-run endpoint). For all positive integers s and t, there exist necklaces x and y with x = R(s, t) and d(x, y) = D(s, t).",
       "lean_theorem": "DiameterOfTheTwoColorNecklaceSwapGraph.two_run_attains_diameter",
       "lean_statement_sha256": "4459fed392a72f1b82c97f26e83fb63b556c12109db0b3699607b2648c12a8e8",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": "DiameterOfTheTwoColorNecklaceSwapGraph.two_run_attains_diameter_nonvacuous"
+      "witness_coverage": "required",
+      "nonvacuous_witness": "DiameterOfTheTwoColorNecklaceSwapGraph.two_run_attains_diameter_nonvacuous",
+      "justification": "Quantifies over all s, t with 0 < s and 0 < t and yields vertices x, y : FixedContentNecklace s t such that x.val = twoRunCycle s t (uniquely identifying x as R(s,t) = [B^s W^t]) and (necklaceSwapGraph s t).edist x y = (necklaceSwapGraph s t).ediam. Combined with necklace_swap_diameter (C1), which evaluates ediam to the finite natural number D(s,t), this states exactly that y is at graph distance D(s,t) from R(s,t), including the degenerate cases s = 1 or t = 1 where y = x and distance is 0."
     },
     {
-      "claim_id": "C3_even_diametral_pairs",
+      "id": "C3",
+      "is_main": true,
       "informal_statement": "Theorem 3 (Even contents). For all positive even integers s and t and every ordered pair of necklaces (x, y), d(x, y) = D(s, t) if and only if either x = R(s, t) and y has a repeated-half representative ww, or y = R(s, t) and x has a repeated-half representative ww.",
       "lean_theorem": "DiameterOfTheTwoColorNecklaceSwapGraph.even_diametral_pairs",
       "lean_statement_sha256": "84b7eeb4360cd6d36332506cfccb1c2554dd588d60456d8f8a0c415b33f77638",
       "fidelity": "exact",
       "counts_as_lean": true,
-      "nonvacuous_witness": "DiameterOfTheTwoColorNecklaceSwapGraph.even_diametral_pairs_nonvacuous"
-    }
-  ],
-  "footgun_signoffs": [
-    {
-      "kind": "division_operator",
-      "declaration": "DiameterOfTheTwoColorNecklaceSwapGraph.necklace_swap_diameter",
-      "justification": "All four `/` are Nat floor divisions and are intended: s^2/4 and t^2/4 are M(s), M(t) (inner floors), and (t*M(s))/s, (s*M(t))/t are the outer floors; left-associativity gives (t*(s^2/4))/s, matching floor(t*M(s)/s). Divisors 4, s, t are nonzero under 0<s, 0<t, so no x/0 = 0 junk arises. The inner floor is load-bearing (s=1, t=4: formula 0 = true diameter, whereas floor(st/4) = 1), and the misparse t*((s^2/4)/s) differs on 62 of 120 small contents, so the written parse is the correct one. No subtraction or mod appears in Challenge.lean."
+      "witness_coverage": "required",
+      "nonvacuous_witness": "DiameterOfTheTwoColorNecklaceSwapGraph.even_diametral_pairs_nonvacuous",
+      "justification": "Quantifies over all positive even s, t (0 < s, 0 < t, Even s, Even t) and all ordered pairs (x, y) in FixedContentNecklace s t, characterizing (necklaceSwapGraph s t).edist x y = (necklaceSwapGraph s t).ediam as holding if and only if (x.val = twoRunCycle s t ∧ hasRepeatedHalf y.val) ∨ (y.val = twoRunCycle s t ∧ hasRepeatedHalf x.val). Here hasRepeatedHalf c holds iff ∃ w : List Bool, c = Cycle.ofList (w ++ w) (with no primitivity restriction on w), and necklace_swap_diameter (C1) establishes that ediam equals the finite value D(s,t) = s * t / 4."
     }
   ]
 }

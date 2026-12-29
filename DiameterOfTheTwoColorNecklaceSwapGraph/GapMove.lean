@@ -8,7 +8,9 @@ module
 public import DiameterOfTheTwoColorNecklaceSwapGraph.GapWords
 import Mathlib.Tactic.Abel
 
-/-! Single white-bead transfers project to necklace steps and lift from any indexing. -/
+/-! With at least one black bead, transferring one white bead between neighboring gaps
+either leaves the necklace unchanged or traverses one edge. Every necklace edge lifts
+to such a transfer from any indexing of the source gaps. -/
 
 @[expose] public section
 namespace DiameterOfTheTwoColorNecklaceSwapGraph
